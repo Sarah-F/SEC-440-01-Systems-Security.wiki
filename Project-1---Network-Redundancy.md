@@ -33,6 +33,7 @@ https://github.com/Sarah-F/SEC350-Tech-journal/wiki/Lab-01.1---Routing-and-DMZ
 ```
 show interfaces
 configure
+set system host-name vyos1-sarah
 set interfaces ethernet eth0 description "To WAN"
 set interfaces ethernet eth0 address 10.0.17.25/24
 set interfaces ethernet eth1 description "To LAN"
@@ -49,7 +50,7 @@ set nat source rule 10 description "NAT FROM WAN to LAN"
 set nat source rule 10 outbound-interface eth0
 set nat source rule 10 source address 10.0.17.0/24
 set nat source rule 10 translation address masquerade
-set. protocols static route 0.0.0.0 next-hop 10.0.17.2
+set protocols static route 0.0.0.0 next-hop 10.0.17.2
 commit
 save
 show nat source rule 10
@@ -57,13 +58,12 @@ show nat source rule 10
 set service dns forwarding listen-address 10.0.5.1
 set service dns forwarding allow-from 10.0.5.0/24
 set service dns forwarding system
+set service ssh listen address 0.0.0.0
 commit
 save
 show service
 ping google.com
 ```
-set service ssh listen address 0.0.0.0
-set hostnameto vyos1-sarah
 
 ## vyos2 configuration
 * On the vcenter homepage, click edit settings, change network adapter 2 to SEC440-01-LAN-sarah.fornaldes
