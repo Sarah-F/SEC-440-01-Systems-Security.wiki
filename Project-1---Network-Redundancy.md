@@ -64,7 +64,20 @@ show service
 ping google.com
 ```
 ![image](https://user-images.githubusercontent.com/60114072/212966627-a2fc035d-f93f-4c3a-a51a-dcd6141b10dd.png)
-
+* Set up port forwarding, http to web01
+```
+configure
+show nat source
+set nat destination rule 10 description "HTTP->WEB01"
+set nat destination rule 10 destination port 80
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address 10.0.5.100
+set nat destination rule 10 translation port 80
+commit
+save
+show nat destination
+```
 ## vyos2 configuration
 * On the vcenter homepage, click edit settings, change network adapter 2 to SEC440-01-LAN-sarah.fornaldes
 ![image](https://user-images.githubusercontent.com/60114072/212947516-426e13e8-a2e2-4925-aa06-8f95bab14adb.png)
@@ -101,3 +114,4 @@ save
 show service
 ping google.com
 ```
+![image](https://user-images.githubusercontent.com/60114072/212970046-f9cec753-0e61-4788-a3b1-b17c1db3147b.png)
