@@ -1,0 +1,68 @@
+# Network Redundancy
+* It is not uncommon to double the amount of equipment when addressing network, service and host redundancy.  You will note that you have two vyos systems (vyos1 and vyos2).  There are several ways to achieve redundancy, but VRRP is typically the choice when using vyos.  You will also note that you have a new version of VYOS than previously exposed to.  Some of the commands have changed such as gateway configuration.
+
+* You have at your disposal, a few IP's on the SEC440-WAN and access to that network.
+* Your very own LAN and OPT networks to do what you wish.  Consult the  [Network Assignments](https://docs.google.com/spreadsheets/u/0/d/1U-Z5782lk_AtCqzfND0rPV1MzNhMMXZSQ3lcWXZ58zY/edit) table for further details.
+
+## References
+* https://docs.vyos.io/en/latest/configuration/highavailability/index.html
+
+-To do list
+-Make sure network adapters are on the right nets
+-Set passwords on the wan
+-Set WAN ips correctly, set hostnames
+-Set up xubuntu wan, SSH from xubuntu wan to vyos boxes in order to copy and paste commands
+
+## xubuntu-wan configuration
+* Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
+![image](https://user-images.githubusercontent.com/60114072/212952427-793473b6-0366-45cd-930c-bca24f1374fb.png)
+* Click save
+* Open terminal ```ping 8.8.8.8``` to check internet connection
+![image](https://user-images.githubusercontent.com/60114072/212952966-6c3248bb-e8b0-4846-a4ad-4b83d95f6f42.png)
+
+## xubuntu-lan configuration
+* Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
+![image](https://user-images.githubusercontent.com/60114072/212954999-49a5541b-4448-497a-8ab0-558a67f01e1b.png)
+* Click save
+
+## vyos1 configuration
+* On the vcenter homepage, click edit settings, change network adapter 2 to SEC440-01-LAN-sarah.fornaldes
+![image](https://user-images.githubusercontent.com/60114072/212947150-3b08c203-224c-4a45-bbb2-9e3bdc550b3d.png)
+* Log into vyos1 box
+https://github.com/Sarah-F/SEC350-Tech-journal/wiki/Lab-01.1---Routing-and-DMZ
+```
+show interfaces
+configure
+set interfaces ethernet eth0 description "To WAN"
+set interfaces ethernet eth0 address 10.0.17.25/24
+set interfaces ethernet eth1 description "To LAN"
+set interfaces ethernet eth1 address 10.0.5.2/24
+# Set default gateway and DNS server to SEC-350-Gateway Firewall (10.0.17.2), points WAN interface to the internet
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+set system name-server 10.0.17.2
+commit
+save
+show interfaces
+# Nat rules
+configure
+set nat source rule 10 description "NAT FROM WAN to LAN"
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 10.0.17.0/24
+set nat source rule 10 translation address masquerade
+commit
+save
+show nat source rule 10
+#Configuring DNS forwarding
+set service dns forwarding listen-address 10.0.17.2
+set service dns forwarding allow-from 10.0.17.0/24
+set service dns forwarding system
+commit
+save
+show service
+ping google.com
+```
+
+## vyos2 configuration
+* On the vcenter homepage, click edit settings, change network adapter 2 to SEC440-01-LAN-sarah.fornaldes
+![image](https://user-images.githubusercontent.com/60114072/212947516-426e13e8-a2e2-4925-aa06-8f95bab14adb.png)
+
