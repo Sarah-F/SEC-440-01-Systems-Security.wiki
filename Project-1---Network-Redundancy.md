@@ -144,6 +144,9 @@ show nat destination
 ```
 * Repeat for vyos2
 
+* Go back to web01 and ```ping 8.8.8.8```. to test connection to internet
+<img width="492" alt="Screen Shot 2023-01-22 at 3 46 10 PM" src="https://user-images.githubusercontent.com/60114072/213939556-f9a730b4-7ed4-4bc8-92a1-6e45c329a13b.png">
+
 ### Two-Factor Authentication
 * https://ubuntu.com/tutorials/configure-ssh-2fa#1-overview
   * To install the Google Authenticator PAM module, Start a terminal session and type:
