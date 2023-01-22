@@ -131,10 +131,10 @@ ping google.com
 * Go back to vyos1
 ```
 configure
-show nat source
-set nat destination rule 10 description "HTTP->WEB01"
+show nat destination
+set nat destination rule 10 description "HTTP->WEB01 on LAN"
 set nat destination rule 10 destination port 80
-set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 inbound-interface eth1
 set nat destination rule 10 protocol tcp
 set nat destination rule 10 translation address 10.0.5.100
 set nat destination rule 10 translation port 80
