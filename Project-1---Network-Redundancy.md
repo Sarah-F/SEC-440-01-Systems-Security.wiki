@@ -124,10 +124,8 @@ ping google.com
   * Change IPv4 from automatic to manual
   * IP addr: 10.0.5.100/24
   * Gateway and DNS servers: 10.0.5.2
-
-
 <img width="760" alt="Screen Shot 2023-01-22 at 3 23 28 PM" src="https://user-images.githubusercontent.com/60114072/213938535-a521bdf0-c4f0-4901-8d54-df2a32db6d66.png">
-
+* Edit back to main menu of nmtui and 
 
 
 * Set up port forwarding, http to web01
