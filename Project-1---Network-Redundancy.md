@@ -123,10 +123,12 @@ ping google.com
 * Search for the text ```rhgb quiet``` and replace it with ```init=/bin/bash```.
 * Once done editing press ```ctrl+x``` and it will start booting with specified parameter. And you will get bash prompt.
 * Now check the status of root partition by running ```mount | grep root``` on the single user mode.
-* You may notice that root partition is reported to be 'ro' (Read Only). We need to have read-write permission on root partition to change the root password, to do so use the following command: ```mount -o remount,rw /```
+* You may notice that root partition is reported to be 'ro' (Read Only). We need to have read-write permission on root partition to change the root password, to do so use the following command: ```mount -o remount,rw /``` then rerun the ```mount | grep root``` command to. ensure the changes were made
+<img width="561" alt="Screen Shot 2023-01-22 at 2 34 40 PM" src="https://user-images.githubusercontent.com/60114072/213936362-d3f4ed9a-3603-4e21-8d20-ae1437876a92.png">
+
 * Now you can change the root password by typing the passwd command. But that is not done. We need to relabel SELinux context. If we skip relabeling the whole SELinux context we would be able to login using using password. Type ```passwd root``` (your username), then enter. your new password twice. Then enter the following command ```# touch /.autorelabel```
 * Reboot using the following command ```exec /sbin/init``` and login again to root account and see if everything works
-
+<img width="608" alt="Screen Shot 2023-01-22 at 2 38 25 PM" src="https://user-images.githubusercontent.com/60114072/213936489-07b6b054-6eda-426f-9996-46a766475275.png">
 
 
 
