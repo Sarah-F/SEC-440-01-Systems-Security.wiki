@@ -64,20 +64,7 @@ show service
 ping google.com
 ```
 ![image](https://user-images.githubusercontent.com/60114072/212966627-a2fc035d-f93f-4c3a-a51a-dcd6141b10dd.png)
-* Set up port forwarding, http to web01
-```
-configure
-show nat source
-set nat destination rule 10 description "HTTP->WEB01"
-set nat destination rule 10 destination port 80
-set nat destination rule 10 inbound-interface eth0
-set nat destination rule 10 protocol tcp
-set nat destination rule 10 translation address 10.0.5.100
-set nat destination rule 10 translation port 80
-commit
-save
-show nat destination
-```
+
 ## vyos2 configuration
 * On the vcenter homepage, click edit settings, change network adapter 2 to SEC440-01-LAN-sarah.fornaldes
 ![image](https://user-images.githubusercontent.com/60114072/212947516-426e13e8-a2e2-4925-aa06-8f95bab14adb.png)
@@ -130,6 +117,34 @@ ping google.com
 * Reboot using the following command ```exec /sbin/init``` and login again to root account and see if everything works
 <img width="608" alt="Screen Shot 2023-01-22 at 2 38 25 PM" src="https://user-images.githubusercontent.com/60114072/213936489-07b6b054-6eda-426f-9996-46a766475275.png">
 
+### Configure web01 IP address:
+* log into web01
+* type ```nmtui```
+* select edit a connection
+  * Change IPv4 from automatic to manual
+  * IP addr: 10.0.5.100/24
+  * Gateway and DNS servers: 10.0.5.2
+
+
+<img width="760" alt="Screen Shot 2023-01-22 at 3 23 28 PM" src="https://user-images.githubusercontent.com/60114072/213938535-a521bdf0-c4f0-4901-8d54-df2a32db6d66.png">
+
+
+
+* Set up port forwarding, http to web01
+```
+configure
+show nat source
+set nat destination rule 10 description "HTTP->WEB01"
+set nat destination rule 10 destination port 80
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address 10.0.5.100
+set nat destination rule 10 translation port 80
+commit
+save
+show nat destination
+```
+
 ### Two-Factor Authentication
 * https://ubuntu.com/tutorials/configure-ssh-2fa#1-overview
   * To install the Google Authenticator PAM module, Start a terminal session and type:
@@ -154,6 +169,8 @@ ChallengeResponseAuthentication no # CHANGE THIS TO YES
 # Change to no to disable tunnelled clear text passwords
 #PasswordAuthentication yes
 ```
+
+
 
 
 
