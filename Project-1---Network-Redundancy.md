@@ -115,3 +115,20 @@ show service
 ping google.com
 ```
 ![image](https://user-images.githubusercontent.com/60114072/212970046-f9cec753-0e61-4788-a3b1-b17c1db3147b.png)
+
+## Set up web01
+### To reset root password
+* Power on to web01, click e at the boot menu
+* After you press ```e``` from keyboard you would see a lot of text which may be clipped as per the size of your screen.
+* Search for the text ```rhgb quiet``` and replace it with ```init=/bin/bash```.
+* Once done editing press ```ctrl+x``` and it will start booting with specified parameter. And you will get bash prompt.
+* Now check the status of root partition by running ```mount | grep root``` on the single user mode.
+* You may notice that root partition is reported to be 'ro' (Read Only). We need to have read-write permission on root partition to change the root password, to do so use the following command: ```mount -o remount,rw /```
+* Now you can change the root password by typing the passwd command. But that is not done. We need to relabel SELinux context. If we skip relabeling the whole SELinux context we would be able to login using using password. Type ```passwd root``` (your username), then enter. your new password twice. Then enter the following command ```# touch /.autorelabel```
+* Reboot using the following command ```exec /sbin/init``` and login again to root account and see if everything works
+
+
+
+
+
+
