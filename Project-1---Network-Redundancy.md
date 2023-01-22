@@ -130,7 +130,30 @@ ping google.com
 * Reboot using the following command ```exec /sbin/init``` and login again to root account and see if everything works
 <img width="608" alt="Screen Shot 2023-01-22 at 2 38 25 PM" src="https://user-images.githubusercontent.com/60114072/213936489-07b6b054-6eda-426f-9996-46a766475275.png">
 
+### Two-Factor Authentication
+* https://ubuntu.com/tutorials/configure-ssh-2fa#1-overview
+  * To install the Google Authenticator PAM module, Start a terminal session and type:
+```
+sudo apt install libpam-google-authenticator
+```
+  * Configuring SSH
+    * To make SSH use the Google Authenticator PAM module, tyoe ```nano /etc/pam.d/sshd``` and add the following line to the file:
+```
+auth required pam_google_authenticator.so
+```
+    * Now you need to restart the sshd daemon using:
+```
+sudo systemctl restart sshd.service
+```
+    * Type ```nano /etc/ssh/sshd_config```, change ChallengeResponseAuthentication from no to yes, so this part of the file looks like this:
+```
+# Change to yes to enable challenge-response passwords (beware issues with
+# some PAM modules and threads)
+ChallengeResponseAuthentication no # CHANGE THIS TO YES
 
+# Change to no to disable tunnelled clear text passwords
+#PasswordAuthentication yes
+```
 
 
 
