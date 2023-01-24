@@ -183,7 +183,7 @@ sudo nano /etc/pam.d/sshd
 auth       required     pam_google_authenticator.so
 ```
 
-    * Save and exit the file
+* Save and exit the file
 ![image](https://user-images.githubusercontent.com/60114072/214340895-2cfeb9b3-a56d-497d-b11a-a177da6c6973.png)
 
 ```
@@ -191,14 +191,14 @@ sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
 sudo nano /etc/ssh/sshd_config
 ```
 
-    * Change ChallengeResponseAuthentication from no to yes
-    * Save and exit the file
+* Change ChallengeResponseAuthentication from no to yes
+* Save and exit the file
 
 ```
 sudo systemctl restart sshd.service
 ```
 
-    * Go to xubuntu-lan and ssh into web01
+* Go to xubuntu-lan and ssh into web01
 
 ```
 ssh root@10.0.5.100
