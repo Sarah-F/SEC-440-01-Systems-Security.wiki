@@ -171,26 +171,35 @@ google-authenticator
     * After that you will be asked: By default, a new token is generated every 30 seconds by the mobile app. In order to compensate for possible time-skew between the client and the server, we allow an extra token before and after the current time. This allows for a time skew of up to 30 seconds between authentication server and client. If you experience problems with poor time synchronization, you can increase the window from its default size of 3 permitted codes (one previous code, the current code, the next code) to 17 permitted codes (the 8 previous codes, the current code, and the 8 next codes). This will permit for a time skew of up to 4 minutes between client and server. aptDo you want to do so? (y/n) n
     * Finally, you will be asked: If the computer that you are logging into isn't hardened against brute-force login attempts, you can enable rate-limiting for the authentication module. By default, this limits attackers to no more than 3 login attempts every 30s. Do you want to enable rate-limiting (y/n) y
   * Configuring OpenSSH to Use MFA/2FA
+
 ```
 sudo cp /etc/pam.d/sshd /etc/pam.d/sshd.bak
 sudo nano /etc/pam.d/sshd
 ```
+
     * add the following line to the end of the /etc/pam.d/sshd file
+
 ```
 auth       required     pam_google_authenticator.so
 ```
+
     * Save and exit the file
 ![image](https://user-images.githubusercontent.com/60114072/214340895-2cfeb9b3-a56d-497d-b11a-a177da6c6973.png)
+
 ```
 sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
 sudo nano /etc/ssh/sshd_config
 ```
+
     * Change ChallengeResponseAuthentication from no to yes
     * Save and exit the file
+
 ```
 sudo systemctl restart sshd.service
 ```
+
     * Go to xubuntu-lan and ssh into web01
+
 ```
 ssh root@10.0.5.100
 ```
@@ -200,15 +209,24 @@ ssh root@10.0.5.100
 ## Set up vrrp
 https://docs.vyos.io/en/latest/configuration/highavailability/index.html
 ### Configure VRRP group on vyos1
+```
+configure
 set high-availability vrrp group Foo vrid 10
 set high-availability vrrp group Foo interface eth0
 set high-availability vrrp group Foo address 10.0.17.115/24
 run show vrrp
+commit
+save
+```
 
 ### Configure VRRP group on vyos2
+```
+configure
 set high-availability vrrp group Foo vrid 10
 set high-availability vrrp group Foo interface eth1
 set high-availability vrrp group Foo address 10.0.5.1/24
 run show vrrp
-
+commit
+save
+```
 
