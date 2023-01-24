@@ -139,9 +139,9 @@ ping google.com
 ```
 configure
 show nat destination
-set nat destination rule 10 description "HTTP->WEB01 on LAN"
+set nat destination rule 10 description "HTTP->WEB01 on WAN"
 set nat destination rule 10 destination port 80
-set nat destination rule 10 inbound-interface eth1
+set nat destination rule 10 inbound-interface eth0
 set nat destination rule 10 protocol tcp
 set nat destination rule 10 translation address 10.0.5.100
 set nat destination rule 10 translation port 80
@@ -231,14 +231,4 @@ show high-availability vrrp
 commit
 save
 ```
- * Nat Rules
-```
-configure
-set nat destination rule 10 description "NAT HTTP FROM WAN to WEB01"
-set nat destination rule 10 outbound-interface eth0
-set nat destination rule 10 destination address 10.0.5.100/24
-set nat destination rule 10 translation address masquerade
-commit
-save
-show nat destination rule 10
-```
+ * Nat Rules (already done)
