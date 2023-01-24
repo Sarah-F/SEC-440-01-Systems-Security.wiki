@@ -23,19 +23,11 @@
 
 ## xubuntu-lan configuration
 * On the vcenter homepage, click edit settings, change network adapter 1 to SEC440-01-LAN-sarah.fornaldes
+![image](https://user-images.githubusercontent.com/60114072/214350219-84148583-d158-496f-89e1-cd70ac0a6c4d.png)
 * Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
 ![image](https://user-images.githubusercontent.com/60114072/214343670-1474d9b1-cabd-4e4c-9054-f23bf9ad4197.png)
 
 * Click save
-* Open terminal ```ping 8.8.8.8``` to check internet connection
-
-
-
-
-
-
-
-
 
 ## vyos1 configuration
 * On the vcenter homepage, click edit settings, change network adapter 2 to SEC440-01-LAN-sarah.fornaldes
@@ -116,6 +108,9 @@ ping google.com
 ![image](https://user-images.githubusercontent.com/60114072/212970046-f9cec753-0e61-4788-a3b1-b17c1db3147b.png)
 
 ## Set up web01
+* On the vcenter homepage, click edit settings, change network adapter 1 to SEC440-01-LAN-sarah.fornaldes
+![image](https://user-images.githubusercontent.com/60114072/214350096-2416db95-59a4-4480-b38e-d3a2cca597c1.png)
+
 ### To reset root password
 * Power on to web01, click e at the boot menu
 * After you press ```e``` from keyboard you would see a lot of text which may be clipped as per the size of your screen.
@@ -180,10 +175,9 @@ google-authenticator
 sudo cp /etc/pam.d/sshd /etc/pam.d/sshd.bak
 sudo nano /etc/pam.d/sshd
 ```
-    * add the following lines to the end of the /etc/pam.d/sshd file
+    * add the following line to the end of the /etc/pam.d/sshd file
 ```
-auth       required     pam_google_authenticator.so secret=/home/${USER}/.ssh/google_authenticator nullok
-auth       required     pam_permit.so
+auth       required     pam_google_authenticator.so
 ```
     * Save and exit the file
 ![image](https://user-images.githubusercontent.com/60114072/214340895-2cfeb9b3-a56d-497d-b11a-a177da6c6973.png)
@@ -196,5 +190,26 @@ sudo nano /etc/ssh/sshd_config
 ```
 sudo systemctl restart sshd.service
 ```
+    * Go to xubuntu-lan and ssh into web01 to test if ssh works (2fa will not be used at this moment as its not set up yet)
+```
+ssh root@10.0.5.100
+```
+![image](https://user-images.githubusercontent.com/60114072/214351731-07195d22-f1e9-40a0-a6ed-bbebe7246244.png)
+
+  * Making SSH Aware of MFA/2FA
+```
+sudo nano /etc/ssh/sshd_config
+```
+    * add the following line to the end of the /etc/ssh/sshd_config file
+```
+AuthenticationMethods publickey,password publickey,keyboard-interactive
+```
+    * save and exit the file
+```
+sudo systemctl restart sshd.service
+```
+    * Now go back to xubuntu-lan and try sshing into web01 again. Unlike last time, SSH should ask for your verification code. Upon entering it, you’ll be logged in. Even though you don’t see any indication that your SSH key was used, your login attempt used two factors. If you want to verify, you can add -v (for verbose) after the SSH command.
+
+
 
 
