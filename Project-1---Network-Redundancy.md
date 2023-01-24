@@ -211,9 +211,10 @@ https://docs.vyos.io/en/latest/configuration/highavailability/index.html
 ### Configure VRRP group on vyos1
 ```
 configure
-set high-availability vrrp group Foo vrid 10
-set high-availability vrrp group Foo interface eth0
-set high-availability vrrp group Foo address 10.0.17.115/24
+set high-availability vrrp group WAN vrid 10
+set high-availability vrrp group WAN interface eth0
+set high-availability vrrp group WAN priority '200'
+set high-availability vrrp group WAN address 10.0.17.115/24
 run show vrrp
 commit
 save
@@ -222,23 +223,22 @@ save
 ### Configure VRRP group on vyos2
 ```
 configure
-set high-availability vrrp group Foo vrid 10
-set high-availability vrrp group Foo interface eth1
-set high-availability vrrp group Foo address 10.0.5.1/24
+set high-availability vrrp group LAN vrid 20
+set high-availability vrrp group LAN interface eth1
+set high-availability vrrp group LAN priority '200'
+set high-availability vrrp group LAN address 10.0.5.1/24
 run show vrrp
 commit
 save
 ```
-set high-availability vrrp group WAN interface eth0
-set high-availability vrrp group WAN vrid 10
-set high-availability vrrp group WAN priority '200'
-set high-availability vrrp group WAN address 10.0.17.115/24
-
-set high-availability vrrp group LAN interface eth1
-set high-availability vrrp group LAN vrid 20
-set high-availability vrrp group LAN priority '200'
-set high-availability vrrp group LAN address 10.0.5.1/24
-
-
-
-Nat dest from http to from wan to web01
+ * Nat Rules
+```
+configure
+set nat destination rule 10 description "NAT HTTP FROM WAN to WEB01"
+set nat destination rule 10 outbound-interface eth0
+set nat destination rule 10 destination address 10.0.5.100/24
+set nat destination rule 10 translation address masquerade
+commit
+save
+show nat destination  rule 10
+```
