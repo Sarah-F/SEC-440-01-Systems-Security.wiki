@@ -15,15 +15,26 @@
 
 ## xubuntu-wan configuration
 * Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
-![image](https://user-images.githubusercontent.com/60114072/212952427-793473b6-0366-45cd-930c-bca24f1374fb.png)
+![image](https://user-images.githubusercontent.com/60114072/214343535-860ee878-b62a-479d-99b2-d92b059d5681.png)
+
 * Click save
 * Open terminal ```ping 8.8.8.8``` to check internet connection
 ![image](https://user-images.githubusercontent.com/60114072/212952966-6c3248bb-e8b0-4846-a4ad-4b83d95f6f42.png)
 
 ## xubuntu-lan configuration
 * Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
-![image](https://user-images.githubusercontent.com/60114072/212954999-49a5541b-4448-497a-8ab0-558a67f01e1b.png)
+![image](https://user-images.githubusercontent.com/60114072/214343670-1474d9b1-cabd-4e4c-9054-f23bf9ad4197.png)
+
 * Click save
+* Open terminal ```ping 8.8.8.8``` to check internet connection
+
+
+
+
+
+
+
+
 
 ## vyos1 configuration
 * On the vcenter homepage, click edit settings, change network adapter 2 to SEC440-01-LAN-sarah.fornaldes
@@ -149,31 +160,40 @@ show nat destination
 
 ### Two-Factor Authentication
 * Do the following on web01
-* https://ubuntu.com/tutorials/configure-ssh-2fa#1-overview
-  * To install the Google Authenticator PAM module, Start a terminal session and type:
+https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-8
+  * To install epel repository and the Google Authenticator PAM module, Start a terminal session and type:
 ```
-sudo apt install libpam-google-authenticator
+sudo yum search epel
+sudo yum install epel-release
+sudo yum install google-authenticator qrencode-libs
+yum install google-authenticator
+google-authenticator
 ```
-  * Configuring SSH
-    * To make SSH use the Google Authenticator PAM module, tyoe ```nano /etc/pam.d/sshd``` and add the following line to the file:
+    * You will be first asked: Do you want authentication tokens to be time-based (y/n) y. Answer yes to that and you’ll be presented with a QR code. Scan that code with the Google Authenticator app, so you can add that account to your two-factor authentication app on your mobile device. You will also want to copy and save the emergency codes you are presented.
+    * Next you will be asked: Do you want me to update your "~/.google_authenticator" file (y/n) y
+    * Then you will be asked: Do you want to disallow multiple uses of the same authentication token? This restricts you to one login about every 30s, but it increases your chances to notice or even prevent man-in-the-middle attacks (y/n) y
+    * After that you will be asked: By default, a new token is generated every 30 seconds by the mobile app. In order to compensate for possible time-skew between the client and the server, we allow an extra token before and after the current time. This allows for a time skew of up to 30 seconds between authentication server and client. If you experience problems with poor time synchronization, you can increase the window from its default size of 3 permitted codes (one previous code, the current code, the next code) to 17 permitted codes (the 8 previous codes, the current code, and the 8 next codes). This will permit for a time skew of up to 4 minutes between client and server. aptDo you want to do so? (y/n) n
+    * Finally, you will be asked: If the computer that you are logging into isn't hardened against brute-force login attempts, you can enable rate-limiting for the authentication module. By default, this limits attackers to no more than 3 login attempts every 30s. Do you want to enable rate-limiting (y/n) y
+  * Configuring OpenSSH to Use MFA/2FA
 ```
-auth required pam_google_authenticator.so
+sudo cp /etc/pam.d/sshd /etc/pam.d/sshd.bak
+sudo nano /etc/pam.d/sshd
 ```
-    * Now you need to restart the sshd daemon using:
+    * add the following lines to the end of the /etc/pam.d/sshd file
+```
+auth       required     pam_google_authenticator.so secret=/home/${USER}/.ssh/google_authenticator nullok
+auth       required     pam_permit.so
+```
+    * Save and exit the file
+![image](https://user-images.githubusercontent.com/60114072/214340895-2cfeb9b3-a56d-497d-b11a-a177da6c6973.png)
+```
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+sudo nano /etc/ssh/sshd_config
+```
+    * Change ChallengeResponseAuthentication from no to yes
+    * Save and exit the file
 ```
 sudo systemctl restart sshd.service
 ```
-    * Type ```nano /etc/ssh/sshd_config```, change ChallengeResponseAuthentication from no to yes, so this part of the file looks like this:
-```
-# Change to yes to enable challenge-response passwords (beware issues with
-# some PAM modules and threads)
-ChallengeResponseAuthentication no # CHANGE THIS TO YES
-
-# Change to no to disable tunnelled clear text passwords
-#PasswordAuthentication yes
-```
-
-https://www.techrepublic.com/article/how-to-set-up-two-factor-authentication-on-centos-7/ 
-
 
 
