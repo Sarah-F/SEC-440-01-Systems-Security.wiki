@@ -190,26 +190,25 @@ sudo nano /etc/ssh/sshd_config
 ```
 sudo systemctl restart sshd.service
 ```
-    * Go to xubuntu-lan and ssh into web01 to test if ssh works (2fa will not be used at this moment as its not set up yet)
+    * Go to xubuntu-lan and ssh into web01
 ```
 ssh root@10.0.5.100
 ```
-![image](https://user-images.githubusercontent.com/60114072/214351731-07195d22-f1e9-40a0-a6ed-bbebe7246244.png)
-
-  * Making SSH Aware of MFA/2FA
-```
-sudo nano /etc/ssh/sshd_config
-```
-    * add the following line to the end of the /etc/ssh/sshd_config file
-```
-AuthenticationMethods publickey,password publickey,keyboard-interactive
-```
-    * save and exit the file
-```
-sudo systemctl restart sshd.service
-```
-    * Now go back to xubuntu-lan and try sshing into web01 again. Unlike last time, SSH should ask for your verification code. Upon entering it, you’ll be logged in. Even though you don’t see any indication that your SSH key was used, your login attempt used two factors. If you want to verify, you can add -v (for verbose) after the SSH command.
+![image](https://user-images.githubusercontent.com/60114072/214357549-6d418992-8c42-40a2-b40c-78690c4b3cfb.png)
 
 
+## Set up vrrp
+https://docs.vyos.io/en/latest/configuration/highavailability/index.html
+### Configure VRRP group on vyos1
+set high-availability vrrp group Foo vrid 10
+set high-availability vrrp group Foo interface eth0
+set high-availability vrrp group Foo address 10.0.17.115/24
+run show vrrp
+
+### Configure VRRP group on vyos2
+set high-availability vrrp group Foo vrid 10
+set high-availability vrrp group Foo interface eth1
+set high-availability vrrp group Foo address 10.0.5.1/24
+run show vrrp
 
 
