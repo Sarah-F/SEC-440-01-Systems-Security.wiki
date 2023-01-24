@@ -22,6 +22,7 @@
 ![image](https://user-images.githubusercontent.com/60114072/212952966-6c3248bb-e8b0-4846-a4ad-4b83d95f6f42.png)
 
 ## xubuntu-lan configuration
+* On the vcenter homepage, click edit settings, change network adapter 1 to SEC440-01-LAN-sarah.fornaldes
 * Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
 ![image](https://user-images.githubusercontent.com/60114072/214343670-1474d9b1-cabd-4e4c-9054-f23bf9ad4197.png)
 
