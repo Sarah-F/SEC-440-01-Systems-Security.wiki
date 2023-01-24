@@ -229,4 +229,16 @@ run show vrrp
 commit
 save
 ```
+set high-availability vrrp group WAN interface eth0
+set high-availability vrrp group WAN vrid 10
+set high-availability vrrp group WAN priority '200'
+set high-availability vrrp group WAN address 10.0.17.115/24
 
+set high-availability vrrp group LAN interface eth1
+set high-availability vrrp group LAN vrid 20
+set high-availability vrrp group LAN priority '200'
+set high-availability vrrp group LAN address 10.0.5.1/24
+
+
+
+Nat dest from http to from wan to web01
