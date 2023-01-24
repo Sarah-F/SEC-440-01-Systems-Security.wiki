@@ -173,7 +173,7 @@ ChallengeResponseAuthentication no # CHANGE THIS TO YES
 #PasswordAuthentication yes
 ```
 
-
+https://www.techrepublic.com/article/how-to-set-up-two-factor-authentication-on-centos-7/ 
 
 
 
