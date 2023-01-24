@@ -177,7 +177,7 @@ sudo cp /etc/pam.d/sshd /etc/pam.d/sshd.bak
 sudo nano /etc/pam.d/sshd
 ```
 
-    * add the following line to the end of the /etc/pam.d/sshd file
+* add the following line to the end of the /etc/pam.d/sshd file
 
 ```
 auth       required     pam_google_authenticator.so
