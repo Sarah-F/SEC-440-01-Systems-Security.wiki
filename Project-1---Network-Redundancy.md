@@ -254,7 +254,7 @@ arp -a
 ```
 * From xubuntu-lan, determine active firewall using tracepath 10.0.17.2
 ```
-tracepath -m 4 -b 10.0.17.2
+tracepath -m 4 -b champlain.edu
 ```
 * Active WAN and LAN firewalls should be either vyos 1 or 2.
 * Kill the active firewall (it should be vyos1 or vyos2 for the active WAN/LAN connections
