@@ -15,7 +15,7 @@
 
 ## xubuntu-wan configuration
 * Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
-![image](https://user-images.githubusercontent.com/60114072/214343535-860ee878-b62a-479d-99b2-d92b059d5681.png)
+<img width="599" alt="Screen Shot 2023-01-29 at 6 05 03 PM" src="https://user-images.githubusercontent.com/60114072/215360771-52c613de-670a-46ac-b8ca-b652d972c32e.png">
 
 * Click save
 * Open terminal ```ping 8.8.8.8``` to check internet connection
