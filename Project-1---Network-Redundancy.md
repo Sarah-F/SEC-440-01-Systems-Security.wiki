@@ -244,3 +244,37 @@ commit
 save
 ```
  * Nat Rules (already done)
+
+
+## Demo Video Commands
+* From WAN, using arp, determine the real firewall host behind your virtual IP
+```
+arp -a
+```
+* From xubuntu-lan, determine active firewall using tracepath 10.0.17.2
+```
+tracepath -m 4 -b 10.0.17.2
+```
+* Active WAN and LAN firewalls should be either vyos 1 or 2.
+* Kill the active firewall (it should be vyos1 or vyos2 for the active WAN/LAN connections
+```
+This is done manually, disconnect the network in vsphere
+```
+* Port forwarding should work from WAN to a virtual IP that fronts a team of vyos firewalls ->Web01
+  * http (2 points)
+```
+curl http://10.0.17.25
+```
+  * ssh (2 points)
+     * with MFA (1 point)
+```
+ssh vyos1-sarah@10.0.17.100
+```
+* xubuntu-lan should still be able to route to the internet (3 points)
+```
+ping google.com
+```
+* tracepath/traceroute from xubuntu-lan should show the first hop as the redundant firewall.
+```
+tracepath -m 4 -b champlain.edu
+```
