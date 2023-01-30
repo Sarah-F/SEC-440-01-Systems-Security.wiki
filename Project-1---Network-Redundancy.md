@@ -133,6 +133,7 @@ ping google.com
   * IP addr: 10.0.5.100/24
   * Gateway and DNS servers: 10.0.5.2
 <img width="760" alt="Screen Shot 2023-01-22 at 3 23 28 PM" src="https://user-images.githubusercontent.com/60114072/213938535-a521bdf0-c4f0-4901-8d54-df2a32db6d66.png">
+
 * Edit back to main menu of nmtui and select set system hostname, change hostname to web01-sarah
 
 ### Set up port forwarding, http to web01
@@ -150,14 +151,14 @@ commit
 save
 show nat destination
 ```
-
+```
 set nat destination rule 20 description "SSH->WEB01 on WAN"
 set nat destination rule 10 destination port 22
 set nat destination rule 10 inbound-interface eth0
 set nat destination rule 10 protocol ssh
 set nat destination rule 10 translation address 10.0.5.100
 set nat destination rule 10 translation port 22
-
+```
 
 
 
