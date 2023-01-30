@@ -150,6 +150,18 @@ commit
 save
 show nat destination
 ```
+
+set nat destination rule 20 description "SSH->WEB01 on WAN"
+set nat destination rule 10 destination port 22
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 protocol ssh
+set nat destination rule 10 translation address 10.0.5.100
+set nat destination rule 10 translation port 22
+
+
+
+
+
 * Repeat for vyos2
 
 * Go back to web01 and ```ping 8.8.8.8```. to test connection to internet
