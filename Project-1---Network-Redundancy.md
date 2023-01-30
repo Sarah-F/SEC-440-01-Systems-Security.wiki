@@ -153,11 +153,11 @@ show nat destination
 ```
 ```
 set nat destination rule 20 description "SSH->WEB01 on WAN"
-set nat destination rule 10 destination port 22
-set nat destination rule 10 inbound-interface eth0
-set nat destination rule 10 protocol ssh
-set nat destination rule 10 translation address 10.0.5.100
-set nat destination rule 10 translation port 22
+set nat destination rule 20 destination port 22
+set nat destination rule 20 inbound-interface eth0
+set nat destination rule 20 protocol ssh
+set nat destination rule 20 translation address 10.0.5.100
+set nat destination rule 20 translation port 22
 ```
 
 
