@@ -269,7 +269,7 @@ curl http://10.0.17.25
   * ssh (2 points)
      * with MFA (1 point)
 ```
-ssh vyos1-sarah@10.0.17.100
+ssh root@10.0.17.100
 ```
 * xubuntu-lan should still be able to route to the internet (3 points)
 ```
