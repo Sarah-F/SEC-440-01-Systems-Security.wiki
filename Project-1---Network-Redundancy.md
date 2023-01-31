@@ -133,7 +133,6 @@ ping google.com
   * Gateway and DNS servers: 10.0.5.2
 <img width="689" alt="Screen Shot 2023-01-30 at 8 46 44 PM" src="https://user-images.githubusercontent.com/60114072/215639333-2a5cff53-d0bf-4e5b-be6c-8e24440f2733.png">
 
-
 * Edit back to main menu of nmtui and select set system hostname, change hostname to web01-sarah
 
 ### Set up port forwarding, http to web01
@@ -210,7 +209,6 @@ sudo systemctl restart sshd.service
 ```
 
 * Go to xubuntu-lan and ssh into web01
-
 ```
 ssh root@10.0.5.100
 ```
