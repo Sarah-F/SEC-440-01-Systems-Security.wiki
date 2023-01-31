@@ -183,3 +183,6 @@ show vrrp
 
 ## Set up keepalived between ha1 and ha2
 https://docs.vmware.com/en/vRealize-Operations/8.10/vrops-manager-load-balancing/GUID-EC001888-776B-42D5-9843-719EF08AB940.html 
+
+
+-After you set up ha proxies, change ips of port forwarding to those of the ha proxies.
