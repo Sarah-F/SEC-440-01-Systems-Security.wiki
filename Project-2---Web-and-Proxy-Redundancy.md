@@ -82,5 +82,18 @@ web02-sarah
 * On the vcenter homepage, right click vyos2, click edit settings, click add new device, add a new network adapter, put it on SEC440-01-OPT-sarah.fornaldes
 ![image](https://user-images.githubusercontent.com/60114072/215828231-0aaf7e98-41b0-4fd0-aa5a-51501e7d9d5e.png)
 
+## Put ha1 and ha2 on the OPT network
+* On the vcenter homepage, right click vyos1, click edit settings, change/put Network Adapter 1 on SEC440-01-OPT-sarah.fornaldes
+![image](https://user-images.githubusercontent.com/60114072/215834593-2c56855c-7b97-4772-91d3-fc12eb32f5e8.png)
+
+* On the vcenter homepage, right click vyos2, click edit settings, change/put Network Adapter 1 on SEC440-01-OPT-sarah.fornaldes
+![image](https://user-images.githubusercontent.com/60114072/215834707-69eb30d9-11fa-4343-8d0c-0417978a1da1.png)
+
+
+
+
+
+
+
 ## Set up keepalived between ha1 and ha2
-```
+https://docs.vmware.com/en/vRealize-Operations/8.10/vrops-manager-load-balancing/GUID-EC001888-776B-42D5-9843-719EF08AB940.html 
