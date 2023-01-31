@@ -97,7 +97,7 @@ web02-sarah
 show interfaces
 configure
 set interfaces ethernet eth2 description "To OPT"
-set interfaces ethernet eth0 address 10.0.6.1/24
+set interfaces ethernet eth2 address 10.0.6.1/24
 commit
 save
 show interfaces
