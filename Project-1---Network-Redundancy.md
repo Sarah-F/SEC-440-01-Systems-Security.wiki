@@ -267,6 +267,11 @@ firewall-cmd --add-service=http --permanent
 firewall-cmd --reload
 ```
 
+## Change xubuntu gateway
+* Change xubuntu gateway to the IP address for your vrrp
+<img width="566" alt="Screen Shot 2023-01-30 at 11 37 38 PM" src="https://user-images.githubusercontent.com/60114072/215666649-848e6707-bd3d-4882-9261-148ec244acb1.png">
+
+
 ## Demo Video Commands
 * From WAN, using arp, determine the real firewall host behind your virtual IP
 ```
