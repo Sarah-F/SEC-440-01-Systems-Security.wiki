@@ -6,6 +6,8 @@
 * eth2: add eth2 to vyos 1 and 2, add vrrp to vyos 1 and 2, put vyos 1 and 2 on OTP
 * set up ha proxies, 
 * Change ip of port forwarding to ha proxy
+* Set up keepalived on ha proxies
+* Set up vrrp on ha proxies
 
 | Machines | IP |
 | - | - |
@@ -89,8 +91,60 @@ web02-sarah
 * On the vcenter homepage, right click vyos2, click edit settings, change/put Network Adapter 1 on SEC440-01-OPT-sarah.fornaldes
 ![image](https://user-images.githubusercontent.com/60114072/215834707-69eb30d9-11fa-4343-8d0c-0417978a1da1.png)
 
+## Vyos settings
+* On vyos1
+```
+show interfaces
+configure
+set interfaces ethernet eth2 description "To OPT"
+set interfaces ethernet eth0 address 10.0.6.1/24
+commit
+save
+show interfaces
+# Nat rules
+configure
+set nat source rule 20 description "NAT FROM OPT to WAN"
+set nat source rule 20 outbound-interface eth2
+set nat source rule 20 source address 10.0.6.0/24
+set nat source rule 20 translation address masquerade
+commit
+save
+show nat source rule 20
+#Configuring DNS forwarding
+set service dns forwarding listen-address 10.0.6.1
+set service dns forwarding allow-from 10.0.6.0/24
+set service dns forwarding system
+set service ssh listen address 0.0.0.0
+commit
+save
+show service
+ping google.com
+```
+* Repeat on vyos2
 
+## Configure VRRP
+*  Configure VRRP group on vyos1
+```
+configure
+set high-availability vrrp group OPT vrid 30
+set high-availability vrrp group OPT interface eth2
+set high-availability vrrp group OPT priority '200'
+set high-availability vrrp group OPT address 10.0.6.1/24
+show high-availability vrrp
+commit
+save
+```
+* Configure VRRP group on vyos2
+configure
+set high-availability vrrp group OPT vrid 30
+set high-availability vrrp group OPT interface eth2
+set high-availability vrrp group OPT priority '100'
+set high-availability vrrp group OPT address 10.0.6.1/24
 
+show high-availability vrrp
+commit
+save
+```
 
 
 
