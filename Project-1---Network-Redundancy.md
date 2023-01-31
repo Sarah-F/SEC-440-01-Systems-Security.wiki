@@ -285,12 +285,12 @@ This is done manually, disconnect the network in vsphere
 * Port forwarding should work from WAN to a virtual IP that fronts a team of vyos firewalls ->Web01
   * http (2 points)
 ```
-curl http://10.0.17.25
+curl http://10.0.5.100
 ```
   * ssh (2 points)
      * with MFA (1 point)
 ```
-ssh root@10.0.17.100
+ssh root@10.0.5.100
 ```
 * xubuntu-lan should still be able to route to the internet (3 points)
 ```
