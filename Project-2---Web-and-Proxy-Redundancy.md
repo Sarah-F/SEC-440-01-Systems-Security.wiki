@@ -113,8 +113,6 @@ show nat source rule 20
 #Configuring DNS forwarding
 set service dns forwarding listen-address 10.0.6.1
 set service dns forwarding allow-from 10.0.6.0/24
-set service dns forwarding system
-set service ssh listen address 0.0.0.0
 commit
 save
 show service
@@ -141,8 +139,6 @@ show nat source rule 20
 #Configuring DNS forwarding
 set service dns forwarding listen-address 10.0.6.1
 set service dns forwarding allow-from 10.0.6.0/24
-set service dns forwarding system
-set service ssh listen address 0.0.0.0
 commit
 save
 show service
