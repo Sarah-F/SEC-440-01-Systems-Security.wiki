@@ -97,7 +97,7 @@ web02-sarah
 show interfaces
 configure
 set interfaces ethernet eth2 description "To OPT"
-set interfaces ethernet eth2 address 10.0.6.1/24
+set interfaces ethernet eth2 address 10.0.6.2/24
 commit
 save
 show interfaces
@@ -120,7 +120,34 @@ save
 show service
 ping google.com
 ```
-* Repeat on vyos2
+* on vyos2
+```
+show interfaces
+configure
+set interfaces ethernet eth2 description "To OPT"
+set interfaces ethernet eth2 address 10.0.6.3/24
+commit
+save
+show interfaces
+# Nat rules
+configure
+set nat source rule 20 description "NAT FROM OPT to WAN"
+set nat source rule 20 outbound-interface eth2
+set nat source rule 20 source address 10.0.6.0/24
+set nat source rule 20 translation address masquerade
+commit
+save
+show nat source rule 20
+#Configuring DNS forwarding
+set service dns forwarding listen-address 10.0.6.1
+set service dns forwarding allow-from 10.0.6.0/24
+set service dns forwarding system
+set service ssh listen address 0.0.0.0
+commit
+save
+show service
+ping google.com
+```
 
 ## Configure VRRP
 *  Configure VRRP group on vyos1
@@ -135,6 +162,7 @@ commit
 save
 ```
 * Configure VRRP group on vyos2
+```
 configure
 set high-availability vrrp group OPT vrid 30
 set high-availability vrrp group OPT interface eth2
