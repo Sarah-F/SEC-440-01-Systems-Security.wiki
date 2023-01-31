@@ -118,6 +118,8 @@ save
 show service
 ping google.com
 ```
+![image](https://user-images.githubusercontent.com/60114072/215839639-2f6e6a84-8228-4be9-af21-02ac69e4a357.png)
+
 * on vyos2
 ```
 show interfaces
@@ -144,6 +146,8 @@ save
 show service
 ping google.com
 ```
+![image](https://user-images.githubusercontent.com/60114072/215839429-127034fa-ca5e-4055-b16d-e21301205bc3.png)
+
 
 ## Configure VRRP
 *  Configure VRRP group on vyos1
@@ -156,7 +160,11 @@ set high-availability vrrp group OPT address 10.0.6.1/24
 show high-availability vrrp
 commit
 save
+exit
+show vrrp
 ```
+![image](https://user-images.githubusercontent.com/60114072/215840122-c6c28878-a396-475d-915f-4f0f66161c96.png)
+
 * Configure VRRP group on vyos2
 ```
 configure
@@ -168,10 +176,10 @@ set high-availability vrrp group OPT address 10.0.6.1/24
 show high-availability vrrp
 commit
 save
+exit
+show vrrp
 ```
-
-
-
+![image](https://user-images.githubusercontent.com/60114072/215840349-12b0e1c5-e2b4-4ce5-8014-f0550e1ba389.png)
 
 ## Set up keepalived between ha1 and ha2
 https://docs.vmware.com/en/vRealize-Operations/8.10/vrops-manager-load-balancing/GUID-EC001888-776B-42D5-9843-719EF08AB940.html 
