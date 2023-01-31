@@ -271,7 +271,6 @@ firewall-cmd --reload
 * Change xubuntu gateway to the IP address for your vrrp
 <img width="566" alt="Screen Shot 2023-01-30 at 11 37 38 PM" src="https://user-images.githubusercontent.com/60114072/215666649-848e6707-bd3d-4882-9261-148ec244acb1.png">
 
-
 ## Demo Video Commands
 * From WAN, using arp, determine the real firewall host behind your virtual IP
 ```
@@ -304,6 +303,13 @@ ping google.com
 ```
 tracepath -m 4 -b champlain.edu
 ```
+
+## How I fixed not being able to curl and ssh on xubuntu-lan when I turn off vyos1
+* Go to web01, ```nmtui```, change the gateway and dns servers to 10.0.5.1
+![image](https://user-images.githubusercontent.com/60114072/215805054-dd11fe09-b640-413a-a6f2-ec4af54edfe3.png)
+
+
+
 
 ## Reflection:
 * This assignment was interesting. I had some trouble getting xubuntu-lan to connect to the internet, the issue turned out to be an incorrect source nat rule on my vyos machines, I had the source address set to 10.0.17.0/24, when it should have been set to 10.0.5.0/24, so I fixed that and was able to connect to the internet. I also had trouble curling and sshing to web01 when I turned off my vyos1 firewall, I was unable to resolve this issue.
