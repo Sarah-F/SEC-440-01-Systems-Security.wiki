@@ -3,7 +3,7 @@
 ## Game Plan
 
 * Set up web02, create http pages for web01 and web02 that shows their hostnames
-* eth2: put add eth2 to vyos 1 and 2, add vrrp to vyos 1 and 2, put vyos 1 and 2 on OTP
+* eth2: add eth2 to vyos 1 and 2, add vrrp to vyos 1 and 2, put vyos 1 and 2 on OTP
 * set up ha proxies, 
 * Change ip of port forwarding to ha proxy
 
