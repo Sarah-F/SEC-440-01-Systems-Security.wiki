@@ -255,6 +255,15 @@ save
 ```
  * Nat Rules (already done)
 
+## Install Apache on web01
+* Open web01
+```
+yum install httpd
+systemctl start httpd
+systemctl enable httpd.service
+firewall-cmd --add-service=http --permanent
+firewall-cmd --reload
+```
 
 ## Demo Video Commands
 * From WAN, using arp, determine the real firewall host behind your virtual IP
