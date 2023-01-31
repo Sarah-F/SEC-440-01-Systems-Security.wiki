@@ -82,4 +82,5 @@ web02-sarah
 * On the vcenter homepage, right click vyos2, click edit settings, click add new device, add a new network adapter, put it on SEC440-01-OPT-sarah.fornaldes
 ![image](https://user-images.githubusercontent.com/60114072/215828231-0aaf7e98-41b0-4fd0-aa5a-51501e7d9d5e.png)
 
-
+## Set up keepalived between ha1 and ha2
+```
