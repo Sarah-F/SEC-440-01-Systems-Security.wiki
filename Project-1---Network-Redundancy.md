@@ -132,7 +132,8 @@ ping google.com
   * Change IPv4 from automatic to manual
   * IP addr: 10.0.5.100/24
   * Gateway and DNS servers: 10.0.5.2
-<img width="760" alt="Screen Shot 2023-01-22 at 3 23 28 PM" src="https://user-images.githubusercontent.com/60114072/213938535-a521bdf0-c4f0-4901-8d54-df2a32db6d66.png">
+<img width="689" alt="Screen Shot 2023-01-30 at 8 46 44 PM" src="https://user-images.githubusercontent.com/60114072/215639333-2a5cff53-d0bf-4e5b-be6c-8e24440f2733.png">
+
 
 * Edit back to main menu of nmtui and select set system hostname, change hostname to web01-sarah
 
