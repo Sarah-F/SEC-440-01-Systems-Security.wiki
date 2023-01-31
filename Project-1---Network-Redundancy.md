@@ -304,3 +304,6 @@ ping google.com
 ```
 tracepath -m 4 -b champlain.edu
 ```
+
+## Reflection:
+* This assignment was interesting. I had some trouble getting xubuntu-lan to connect to the internet, the issue turned out to be an incorrect source nat rule on my vyos machines, I had the source address set to 10.0.17.0/24, when it should have been set to 10.0.5.0/24, so I fixed that and was able to connect to the internet. I also had trouble curling and sshing to web01 when I turned off my vyos1 firewall, I was unable to resolve this issue.
