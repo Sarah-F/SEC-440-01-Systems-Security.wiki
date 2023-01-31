@@ -259,6 +259,7 @@ save
 ## Install Apache on web01
 * Open web01
 ```
+sudo yum update
 yum install httpd
 systemctl start httpd
 systemctl enable httpd.service
