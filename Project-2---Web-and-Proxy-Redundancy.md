@@ -183,14 +183,15 @@ show vrrp
 
 ## Set up keepalived between ha1 and ha2
 * https://docs.vmware.com/en/vRealize-Operations/8.10/vrops-manager-load-balancing/GUID-EC001888-776B-42D5-9843-719EF08AB940.html 
+* https://tizutech.com/ubuntu-netplan-gateway4-has-been-deprecated/
 ### Set up ha1 and ha2
 * Open ha1, set hostname and IP address
 ```
 hostnamectl set-hostname ha1-sarah
+
 sudo nano /etc/netplan/*.yaml 
 ```
 * Make the nano file match the image below
-<img width="402" alt="Screen Shot 2023-02-05 at 11 54 11 AM" src="https://user-images.githubusercontent.com/60114072/216832921-1855cde3-4dcb-4434-9ebe-e318f1048de2.png">
 
 * Open ha2, set hostname and IP address
 ```
@@ -198,6 +199,8 @@ hostnamectl set-hostname ha2-sarah
 sudo nano /etc/netplan/*.yaml 
 ```
 * Make the nano file match the image below
+<img width="422" alt="Screen Shot 2023-02-05 at 12 08 05 PM" src="https://user-images.githubusercontent.com/60114072/216833617-36116cd9-04b3-40c6-9add-6d9bcf636682.png">
+
 
 
 -Add 10.0.6.10 to vrrp
