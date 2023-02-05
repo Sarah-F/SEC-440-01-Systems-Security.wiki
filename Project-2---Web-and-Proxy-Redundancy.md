@@ -157,12 +157,6 @@ set high-availability vrrp group OPT vrid 30
 set high-availability vrrp group OPT interface eth2
 set high-availability vrrp group OPT priority '200'
 set high-availability vrrp group OPT address 10.0.6.1/24
-
-set high-availability vrrp group OPT vrid 40
-set high-availability vrrp group OPT interface eth2
-set high-availability vrrp group OPT priority '200'
-set high-availability vrrp group OPT address 10.0.6.10/24
-
 show high-availability vrrp
 commit
 save
@@ -178,13 +172,6 @@ set high-availability vrrp group OPT vrid 30
 set high-availability vrrp group OPT interface eth2
 set high-availability vrrp group OPT priority '100'
 set high-availability vrrp group OPT address 10.0.6.1/24
-
-
-set high-availability vrrp group OPT vrid 40
-set high-availability vrrp group OPT interface eth2
-set high-availability vrrp group OPT priority '100'
-set high-availability vrrp group OPT address 10.0.6.10/24
-
 show high-availability vrrp
 commit
 save
@@ -220,5 +207,4 @@ sudo netplan apply
 ```
 
 
--Add 10.0.6.10 to vrrp
 -After you set up ha proxies, change ips of port forwarding to those of the ha proxies.
