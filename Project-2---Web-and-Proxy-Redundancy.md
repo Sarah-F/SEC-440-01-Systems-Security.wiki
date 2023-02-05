@@ -157,6 +157,12 @@ set high-availability vrrp group OPT vrid 30
 set high-availability vrrp group OPT interface eth2
 set high-availability vrrp group OPT priority '200'
 set high-availability vrrp group OPT address 10.0.6.1/24
+
+set high-availability vrrp group OPT vrid 40
+set high-availability vrrp group OPT interface eth2
+set high-availability vrrp group OPT priority '200'
+set high-availability vrrp group OPT address 10.0.6.10/24
+
 show high-availability vrrp
 commit
 save
@@ -173,6 +179,12 @@ set high-availability vrrp group OPT interface eth2
 set high-availability vrrp group OPT priority '100'
 set high-availability vrrp group OPT address 10.0.6.1/24
 
+
+set high-availability vrrp group OPT vrid 40
+set high-availability vrrp group OPT interface eth2
+set high-availability vrrp group OPT priority '100'
+set high-availability vrrp group OPT address 10.0.6.10/24
+
 show high-availability vrrp
 commit
 save
@@ -188,10 +200,13 @@ show vrrp
 * Open ha1, set hostname and IP address
 ```
 hostnamectl set-hostname ha1-sarah
-
 sudo nano /etc/netplan/*.yaml 
 ```
 * Make the nano file match the image below
+<img width="441" alt="Screen Shot 2023-02-05 at 12 12 03 PM" src="https://user-images.githubusercontent.com/60114072/216833811-db7f05dd-07f4-4993-9ec8-24ae160494d1.png">
+```
+sudo netplan apply
+```
 
 * Open ha2, set hostname and IP address
 ```
@@ -200,7 +215,9 @@ sudo nano /etc/netplan/*.yaml
 ```
 * Make the nano file match the image below
 <img width="422" alt="Screen Shot 2023-02-05 at 12 08 05 PM" src="https://user-images.githubusercontent.com/60114072/216833617-36116cd9-04b3-40c6-9add-6d9bcf636682.png">
-
+```
+sudo netplan apply
+```
 
 
 -Add 10.0.6.10 to vrrp
