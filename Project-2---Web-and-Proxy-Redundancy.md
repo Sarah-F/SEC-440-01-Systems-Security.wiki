@@ -2,11 +2,16 @@
 
 ## Game Plan
 
-* Set up web02, create http pages for web01 and web02 that shows their hostnames
-* eth2: add eth2 to vyos 1 and 2, add vrrp to vyos 1 and 2, put vyos 1 and 2 on OTP
-* set up ha proxies, 
+* Set up web02
+  * Install Apache on web02
+  * Create http pages for web01 and web02 that shows their hostnames
+* Put vyos1 and vyos2 on the OPT network, add OPT setting to vyos
+* Put ha1 and ha2 on the OPT network
+* Configure VRRP for OPT
+* ha1 and ha2
+  * Set hostname and IP addresses on ha1 and ha2
+  * Set up keepalived between ha1 and ha2
 * Change ip of port forwarding to ha proxy
-* Set up keepalived on ha proxies
 * Set up vrrp on ha proxies
 
 | Machines | IP |
