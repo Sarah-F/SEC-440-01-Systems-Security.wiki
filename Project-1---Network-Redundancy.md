@@ -174,7 +174,7 @@ sudo yum install google-authenticator qrencode-libs
 yum install google-authenticator
 google-authenticator
 ```
-* You will be presented with a QR code, but the screen will cut it off. Instead open the Google Authenticator app, press the plus sign in the bottom right corner, click enter a set-up key, Account: root@localhost:localdomain, and then enter the key at the bottom of the QR code.
+* You will be presented with a QR code, but the screen will cut it off. Instead open the Google Authenticator app, press the plus sign in the bottom right corner, click enter a set-up key, Account: root@localhost.localdomain, and then enter the key at the bottom of the QR code.
     * You will be first asked: Do you want authentication tokens to be time-based (y/n) y. Answer yes to that and you’ll be presented with a QR code. Scan that code with the Google Authenticator app, so you can add that account to your two-factor authentication app on your mobile device. You will also want to copy and save the emergency codes you are presented.
     * Next you will be asked: Do you want me to update your "~/.google_authenticator" file (y/n) y
     * Then you will be asked: Do you want to disallow multiple uses of the same authentication token? This restricts you to one login about every 30s, but it increases your chances to notice or even prevent man-in-the-middle attacks (y/n) y
