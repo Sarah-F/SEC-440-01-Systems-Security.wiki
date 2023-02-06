@@ -194,7 +194,7 @@ auth       required     pam_google_authenticator.so
 ```
 
 * Save and exit the file
-![image](https://user-images.githubusercontent.com/60114072/214340895-2cfeb9b3-a56d-497d-b11a-a177da6c6973.png)
+![image](https://user-images.githubusercontent.com/60114072/217108544-c86994d8-45c8-4b15-a12b-53a5233a53dd.png)
 
 ```
 sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
