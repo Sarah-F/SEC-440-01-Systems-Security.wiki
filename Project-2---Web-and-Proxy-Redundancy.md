@@ -180,11 +180,8 @@ show vrrp
 ```
 ![image](https://user-images.githubusercontent.com/60114072/215840349-12b0e1c5-e2b4-4ce5-8014-f0550e1ba389.png)
 
-## Set up keepalived between ha1 and ha2
-* https://docs.vmware.com/en/vRealize-Operations/8.10/vrops-manager-load-balancing/GUID-EC001888-776B-42D5-9843-719EF08AB940.html 
-* https://tizutech.com/ubuntu-netplan-gateway4-has-been-deprecated/
-### Set up ha1 and ha2
-* Open ha1, set hostname and IP address
+## Set hostname and IP addresses on ha1 and ha2
+* Open ha1, 
 ```
 hostnamectl set-hostname ha1-sarah
 sudo nano /etc/netplan/*.yaml 
@@ -204,6 +201,29 @@ sudo nano /etc/netplan/*.yaml
 <img width="422" alt="Screen Shot 2023-02-05 at 12 08 05 PM" src="https://user-images.githubusercontent.com/60114072/216833617-36116cd9-04b3-40c6-9add-6d9bcf636682.png">
 ```
 sudo netplan apply
+```
+
+## Set up keepalived between ha1 and ha2
+* https://docs.vmware.com/en/vRealize-Operations/8.10/vrops-manager-load-balancing/GUID-EC001888-776B-42D5-9843-719EF08AB940.html 
+* https://tizutech.com/ubuntu-netplan-gateway4-has-been-deprecated/
+* Open ha1
+```
+yum install keepalived
+net.ipv4.ip_nonlocal_bind=1
+sysctl -p
+/etc/keepalived/keepalived.conf
+/etc/keepalived/keepalived.conf 
+
+```
+
+
+```
+restart
+systemctl enable keepalived
+service keepalived restart
+service haproxy restart
+ip a | grep eth0
+
 ```
 
 
