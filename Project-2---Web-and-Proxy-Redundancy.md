@@ -188,6 +188,7 @@ sudo nano /etc/netplan/*.yaml
 ```
 * Make the nano file match the image below
 <img width="441" alt="Screen Shot 2023-02-05 at 12 12 03 PM" src="https://user-images.githubusercontent.com/60114072/216833811-db7f05dd-07f4-4993-9ec8-24ae160494d1.png">
+
 ```
 sudo netplan apply
 ```
@@ -199,6 +200,7 @@ sudo nano /etc/netplan/*.yaml
 ```
 * Make the nano file match the image below
 <img width="422" alt="Screen Shot 2023-02-05 at 12 08 05 PM" src="https://user-images.githubusercontent.com/60114072/216833617-36116cd9-04b3-40c6-9add-6d9bcf636682.png">
+
 ```
 sudo netplan apply
 ```
@@ -208,7 +210,7 @@ sudo netplan apply
 * https://tizutech.com/ubuntu-netplan-gateway4-has-been-deprecated/
 * Open ha1
 ```
-yum install keepalived
+sudo apt install keepalived
 net.ipv4.ip_nonlocal_bind=1
 sysctl -p
 /etc/keepalived/keepalived.conf
