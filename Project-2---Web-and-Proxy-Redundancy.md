@@ -384,7 +384,7 @@ curl 10.0.17.115
 ```
 * On xubuntu-lan, open a new terminal window ssh into web01, Bring down ha1
 ```
-sudo sarah@10.0.5.100
+sudo root@10.0.5.100
 sudo shutdown -h now
 ```
 * On xubuntu-wan (web01 should not be up)
