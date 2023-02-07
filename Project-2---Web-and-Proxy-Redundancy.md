@@ -263,7 +263,7 @@ vrrp_instance VI_1 {
     }
     # The virtual ip address shared between the two loadbalancers
     virtual_ipaddress {
-10.0.6.1
+10.0.6.10/24
     }
     # Use the script above to check if we should fail over
     track_script {
@@ -275,6 +275,7 @@ vrrp_instance VI_1 {
 ```
 sudo systemctl restart keepalived
 sudo systemctl enable keepalived
+reboot
 ```
 
 * On ha2
@@ -327,7 +328,7 @@ vrrp_instance VI_1 {
     }
     # The virtual ip address shared between the two loadbalancers
     virtual_ipaddress {
-10.0.6.1
+10.0.6.10/24
     }
     # Use the script above to check if we should fail over
     track_script {
@@ -339,6 +340,13 @@ vrrp_instance VI_1 {
 ```
 sudo systemctl restart keepalived
 sudo systemctl enable keepalived
+reboot
+```
+
+* On ha1
+```
+cd /var/log
+ss -4 -tlpn | grep 8080
 ```
 
 ## Demo Video Commands
@@ -347,12 +355,58 @@ sudo systemctl enable keepalived
 curl 10.0.17.115
 curl 10.0.17.115
 ```
-* On xubuntu-lan, open 4 new terminal windows
+* On xubuntu-lan, open 4 new terminal windows, ssh into vyos1, vyos2, ha1, and ha2
 ```
-
+~ Terminal 1
+ssh vyos@10.0.17.25
+~ Terminal 2
+ssh vyos@10.0.17.85
+~ Terminal 3
+ssh champsuer@10.0.6.11
+~ Terminal 4
+ssh champsuer@10.0.6.11
 ```
-Bring down vyos1
-
+* Bring down vyos1
+```
+~ Terminal 1 (vyos1)
+show vrrp
+~ Terminal 2 (vyos2)
+show vrrp
+~ Terminal 1 (vyos1)
+poweroff
+~ Terminal 2 (vyos2)
+show vrrp
+```
+* On xubuntu-wan
+```
+curl 10.0.17.115
+curl 10.0.17.115
+```
+* On xubuntu-lan, open a new terminal window ssh into web01, Bring down ha1
+```
+sudo sarah@10.0.5.100
+sudo shutdown -h now
+```
+* On xubuntu-wan (web01 should not be up)
+```
+curl 10.0.17.115
+curl 10.0.17.115
+```
+* On xubuntu-lan
+~ Terminal 3 (ha1)
+ip a
+~ Terminal 4 (ha2)
+ipa
+~ Terminal 3 (ha1)
+sudo shutdown -h now
+~ Terminal 4 (ha2)
+ipa
+```
+* On xubuntu-wan (web01 should not be up)
+```
+curl 10.0.17.115
+curl 10.0.17.115
+```
 
 On xubuntu-wan, curl your vyos virtual IP address.  This should take you to the active web server via a fully redundant link.
 Bring down the active router
