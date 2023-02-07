@@ -109,7 +109,7 @@ show interfaces
 # Nat rules
 configure
 set nat source rule 20 description "NAT FROM OPT to WAN"
-set nat source rule 20 outbound-interface eth2
+set nat source rule 20 outbound-interface eth0
 set nat source rule 20 source address 10.0.6.0/24
 set nat source rule 20 translation address masquerade
 commit
@@ -137,7 +137,7 @@ show interfaces
 # Nat rules
 configure
 set nat source rule 20 description "NAT FROM OPT to WAN"
-set nat source rule 20 outbound-interface eth2
+set nat source rule 20 outbound-interface eth0
 set nat source rule 20 source address 10.0.6.0/24
 set nat source rule 20 translation address masquerade
 commit
