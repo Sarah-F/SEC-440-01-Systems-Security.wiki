@@ -217,9 +217,9 @@ sudo netplan apply
 ```
 sudo apt update
 sudo apt install -y haproxy
-sudo nano /etc/haproxy/haproxy.conf
+sudo nano /etc/haproxy/haproxy.cfg
 ```
-* Paste the following in the conf file
+* Paste the following at the end of the cfg file
 ```
 frontend myweb
 bind *:80
@@ -254,7 +254,7 @@ vrrp_script chk_haproxy {
 vrrp_instance VI_1 {
     interface ens160
     state MASTER # set this to BACKUP on the other machine
-    priority 101        # set this to 100 on the other machine
+    priority 200        # set this to 100 on the other machine
     virtual_router_id 51
     smtp_alert          # Activate email notifications
     authentication {
@@ -271,6 +271,7 @@ vrrp_instance VI_1 {
     }
 }
 ```
+
 * Save your nano file and do the following
 ```
 sudo systemctl restart keepalived
@@ -282,9 +283,9 @@ reboot
 ```
 sudo apt update
 sudo apt install -y haproxy
-sudo nano /etc/haproxy/haproxy.conf
+sudo nano /etc/haproxy/haproxy.cfg
 ```
-* Paste the following in the conf file
+* Paste the following at the end of the cfg file
 ```
 frontend myweb
 bind *:80
