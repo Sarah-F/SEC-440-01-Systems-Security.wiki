@@ -220,33 +220,13 @@ sudo netplan apply
 
 
 ## Set up keepalived between ha1 and ha2
-* https://docs.vmware.com/en/vRealize-Operations/8.10/vrops-manager-load-balancing/GUID-EC001888-776B-42D5-9843-719EF08AB940.html 
-* https://tizutech.com/ubuntu-netplan-gateway4-has-been-deprecated/
-* Open ha1
-```
-sudo apt install keepalived
-net.ipv4.ip_nonlocal_bind=1
-sysctl -p
-/etc/keepalived/keepalived.conf
-/etc/keepalived/keepalived.conf 
-```
-```
-restart
-systemctl enable keepalived
-service keepalived restart
-service haproxy restart
-ip a | grep eth0
-
-```
-
-## Set up keepalived between ha1 and ha2
 * https://www.learnitguide.net/2021/11/configure-ha-cluster-using-keepalived.html
 ```
 sudo apt update
 sudo apt install -y haproxy
 sudo nano /etc/haproxy/haproxy.conf
 ```
-
+* Paste the following in the conf file
 ```
 frontend myweb
 bind *:80
