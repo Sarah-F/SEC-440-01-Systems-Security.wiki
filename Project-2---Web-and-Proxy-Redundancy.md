@@ -194,11 +194,6 @@ sudo nano /etc/netplan/*.yaml
 * Make the nano file match the image below
 ![image](https://user-images.githubusercontent.com/60114072/217123234-9f3d1708-3cb0-43ef-99af-87794d3c6c3d.png)
 
-
-
-
-
-
 ```
 sudo netplan apply
 ```
@@ -209,7 +204,7 @@ hostnamectl set-hostname ha2-sarah
 sudo nano /etc/netplan/*.yaml 
 ```
 * Make the nano file match the image below
-<img width="427" alt="Screen Shot 2023-02-06 at 9 35 37 PM" src="https://user-images.githubusercontent.com/60114072/217133494-2c1f85a0-2631-45c5-ab2e-cdbf3d1451f8.png">
+<img width="609" alt="Screen Shot 2023-02-06 at 10 38 37 PM" src="https://user-images.githubusercontent.com/60114072/217142334-be68d98c-f699-4517-8c1a-300a431fc8e8.png">
 
 ```
 sudo netplan apply
@@ -346,6 +341,27 @@ sudo systemctl restart keepalived
 sudo systemctl enable keepalived
 ```
 
+## Demo Video Commands
+* On xubuntu-wan
+```
+curl 10.0.17.115
+curl 10.0.17.115
+```
+* On xubuntu-lan, open 4 new terminal windows
+```
+
+```
+Bring down vyos1
+
+
+On xubuntu-wan, curl your vyos virtual IP address.  This should take you to the active web server via a fully redundant link.
+Bring down the active router
+Repeat the curl test
+Bring down the active web server
+Repeat the curl test
+Bring down the active proxy server
+Repeat the curl test
+```
 
 
 
@@ -354,8 +370,6 @@ sudo systemctl enable keepalived
 
 
 
-
--After you set up ha proxies, change ips of port forwarding to those of the ha proxies.
 
 
 
