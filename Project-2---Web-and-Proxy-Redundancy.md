@@ -102,7 +102,7 @@ web02-sarah
 show interfaces
 configure
 set interfaces ethernet eth2 description "To OPT"
-set interfaces ethernet eth2 address 10.0.6.1/24
+set interfaces ethernet eth2 address 10.0.6.2/24
 commit
 save
 show interfaces
@@ -130,7 +130,7 @@ ping google.com
 show interfaces
 configure
 set interfaces ethernet eth2 description "To OPT"
-set interfaces ethernet eth2 address 10.0.6.1/24
+set interfaces ethernet eth2 address 10.0.6.3/24
 commit
 save
 show interfaces
@@ -194,6 +194,12 @@ sudo nano /etc/netplan/*.yaml
 * Make the nano file match the image below
 <img width="441" alt="Screen Shot 2023-02-05 at 12 12 03 PM" src="https://user-images.githubusercontent.com/60114072/216833811-db7f05dd-07f4-4993-9ec8-24ae160494d1.png">
 
+
+
+
+
+
+
 ```
 sudo netplan apply
 ```
@@ -209,6 +215,10 @@ sudo nano /etc/netplan/*.yaml
 ```
 sudo netplan apply
 ```
+
+
+
+
 
 ## Set up keepalived between ha1 and ha2
 * https://docs.vmware.com/en/vRealize-Operations/8.10/vrops-manager-load-balancing/GUID-EC001888-776B-42D5-9843-719EF08AB940.html 
