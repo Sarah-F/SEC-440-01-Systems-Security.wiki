@@ -209,7 +209,7 @@ hostnamectl set-hostname ha2-sarah
 sudo nano /etc/netplan/*.yaml 
 ```
 * Make the nano file match the image below
-<img width="422" alt="Screen Shot 2023-02-05 at 12 08 05 PM" src="https://user-images.githubusercontent.com/60114072/216833617-36116cd9-04b3-40c6-9add-6d9bcf636682.png">
+<img width="427" alt="Screen Shot 2023-02-06 at 9 35 37 PM" src="https://user-images.githubusercontent.com/60114072/217133494-2c1f85a0-2631-45c5-ab2e-cdbf3d1451f8.png">
 
 ```
 sudo netplan apply
