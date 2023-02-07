@@ -216,9 +216,6 @@ sudo netplan apply
 ```
 
 
-
-
-
 ## Set up keepalived between ha1 and ha2
 * https://www.learnitguide.net/2021/11/configure-ha-cluster-using-keepalived.html
 ```
@@ -240,15 +237,16 @@ option tcp-check
 server web01 10.0.5.100:80 check fall 3 rise 2
 server web02 10.0.5.101:80 check fall 3 rise 2
 ```
-
+* Save your nano file and do the following
 ```
-systemctl restart haproxy
-systemctl enable haproxy
+sudo systemctl restart haproxy
+sudo systemctl enable haproxy
+sudo systemctl status haproxy
 sudo apt update 
 sudo apt install -y keepalived
 sudo nano /etc/keepalived/keepalived.conf
 ```
-
+* Paste the following in the conf file
 ```
 # Define the script used to check if haproxy is still working
 vrrp_script chk_haproxy {
@@ -269,7 +267,7 @@ vrrp_instance VI_1 {
     }
     # The virtual ip address shared between the two loadbalancers
     virtual_ipaddress {
-10.0.6.10
+10.0.6.1
     }
     # Use the script above to check if we should fail over
     track_script {
