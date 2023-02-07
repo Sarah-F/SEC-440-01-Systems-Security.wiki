@@ -218,6 +218,7 @@ sudo netplan apply
 
 ## Set up keepalived between ha1 and ha2
 * https://www.learnitguide.net/2021/11/configure-ha-cluster-using-keepalived.html
+* On ha1
 ```
 sudo apt update
 sudo apt install -y haproxy
@@ -256,7 +257,7 @@ vrrp_script chk_haproxy {
 }
 # Configuation for the virtual interface
 vrrp_instance VI_1 {
-    interface eth1
+    interface ens160
     state MASTER # set this to BACKUP on the other machine
     priority 101        # set this to 100 on the other machine
     virtual_router_id 51
@@ -275,11 +276,85 @@ vrrp_instance VI_1 {
     }
 }
 ```
+* Save your nano file and do the following
+```
+sudo systemctl restart keepalived
+sudo systemctl enable keepalived
+```
 
+* On ha2
 ```
-systemctl restart keepalived
-systemctl enable keepalived
+sudo apt update
+sudo apt install -y haproxy
+sudo nano /etc/haproxy/haproxy.conf
 ```
+* Paste the following in the conf file
+```
+frontend myweb
+bind *:80
+option tcplog
+mode tcp
+default_backend web-servers
+backend web-servers
+mode tcp
+balance roundrobin
+option tcp-check
+server web01 10.0.5.100:80 check fall 3 rise 2
+server web02 10.0.5.101:80 check fall 3 rise 2
+```
+* Save your nano file and do the following
+```
+sudo systemctl restart haproxy
+sudo systemctl enable haproxy
+sudo systemctl status haproxy
+sudo apt update 
+sudo apt install -y keepalived
+sudo nano /etc/keepalived/keepalived.conf
+```
+* Paste the following in the conf file
+```
+# Define the script used to check if haproxy is still working
+vrrp_script chk_haproxy {
+    script "killall -0 haproxy"
+    interval 2
+    weight 2
+}
+# Configuation for the virtual interface
+vrrp_instance VI_1 {
+    interface ens160
+    state BACKUP # set this to BACKUP on the other machine
+    priority 100       # set this to 100 on the other machine
+    virtual_router_id 51
+    smtp_alert          # Activate email notifications
+    authentication {
+        auth_type AH
+        auth_pass myPassw0rd      # Set this to some secret phrase
+    }
+    # The virtual ip address shared between the two loadbalancers
+    virtual_ipaddress {
+10.0.6.1
+    }
+    # Use the script above to check if we should fail over
+    track_script {
+        chk_haproxy
+    }
+}
+```
+* Save your nano file and do the following
+```
+sudo systemctl restart keepalived
+sudo systemctl enable keepalived
+```
+
+
+
+
+
+
+
+
+
+
 -After you set up ha proxies, change ips of port forwarding to those of the ha proxies.
 
 
