@@ -46,7 +46,7 @@ wan default gateway: 10.0.17.2
   * Change IPv4 from automatic to manual
   * IP addr: 10.0.5.101/24
   * Gateway and DNS servers: 10.0.5.1
-![image](https://user-images.githubusercontent.com/60114072/215812519-8fc826c2-ff74-4372-aa5c-9486e10b5d32.png)
+<img width="776" alt="Screen Shot 2023-02-06 at 11 13 17 PM" src="https://user-images.githubusercontent.com/60114072/217146601-93996c1b-b9f2-4afb-a44a-debc832c4f68.png">
 
 * Go back to main menu of nmtui and select set system hostname, change hostname to web02-sarah
 ![image](https://user-images.githubusercontent.com/60114072/215812890-8acf3c0c-7ee1-46a8-b4a2-c0703387a624.png)
