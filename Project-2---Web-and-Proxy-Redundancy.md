@@ -294,3 +294,14 @@ systemctl restart keepalived
 systemctl enable keepalived
 ```
 -After you set up ha proxies, change ips of port forwarding to those of the ha proxies.
+
+
+
+
+Changes made on vyos1
+was: set interfaces ethernet eth2 address 10.0.6.2/24
+is: set interfaces ethernet eth2 address 10.0.6.1/24
+
+Changes made on vyos2
+was: set interfaces ethernet eth2 address 10.0.6.3/24
+is: set interfaces ethernet eth2 address 10.0.6.1/24
