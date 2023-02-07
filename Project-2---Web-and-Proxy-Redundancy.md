@@ -308,10 +308,3 @@ systemctl enable keepalived
 
 
 
-Changes made on vyos1
-was: set interfaces ethernet eth2 address 10.0.6.2/24
-is: set interfaces ethernet eth2 address 10.0.6.1/24
-
-Changes made on vyos2
-was: set interfaces ethernet eth2 address 10.0.6.3/24
-is: set interfaces ethernet eth2 address 10.0.6.1/24
