@@ -344,10 +344,14 @@ sudo systemctl enable keepalived
 reboot
 ```
 
-* On ha1
+## Change port forwarding
+* On vyos1
 ```
-cd /var/log
-ss -4 -tlpn | grep 8080
+set nat destination rule 10 translation address 10.0.6.10
+```
+* On vyos2
+```
+set nat destination rule 10 translation address 10.0.6.10
 ```
 
 ## Demo Video Commands
@@ -408,24 +412,3 @@ ipa
 curl 10.0.17.115
 curl 10.0.17.115
 ```
-
-On xubuntu-wan, curl your vyos virtual IP address.  This should take you to the active web server via a fully redundant link.
-Bring down the active router
-Repeat the curl test
-Bring down the active web server
-Repeat the curl test
-Bring down the active proxy server
-Repeat the curl test
-```
-
-
-
-
-
-
-
-
-
-
-
-
