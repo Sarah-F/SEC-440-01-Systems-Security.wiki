@@ -40,7 +40,7 @@ wan default gateway: 10.0.17.2
 * On the vcenter homepage, click edit settings, change network adapter 1 to SEC440-01-LAN-sarah.fornaldes
 ![image](https://user-images.githubusercontent.com/60114072/215809387-160e4fe3-cbe2-47e9-afea-8e84d09d2bdf.png)
 
-* log into web01
+* log into web02
 * type ```nmtui```
 * select edit a connection
   * Change IPv4 from automatic to manual
