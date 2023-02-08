@@ -398,6 +398,7 @@ curl 10.0.17.115
 curl 10.0.17.115
 ```
 * On xubuntu-lan
+```
 ~ Terminal 3 (ha1)
 ip a
 ~ Terminal 4 (ha2)
@@ -408,6 +409,7 @@ sudo shutdown -h now
 ipa
 ```
 * On xubuntu-wan (web01 should not be up)
+
 ```
 curl 10.0.17.115
 curl 10.0.17.115
