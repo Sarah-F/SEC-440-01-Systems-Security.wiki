@@ -1,0 +1,3 @@
+-set up synchronized databases
+-set up clusters
+-set up dns on web servers if using wordpress
