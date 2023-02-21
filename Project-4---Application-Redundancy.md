@@ -1,3 +1,136 @@
--set up synchronized databases
+# Project 4 - Application Redundancy
+## Creating a database
+* On xubuntu-lan ssh into web01
+```
+ssh root@10.0.5.100
+```
+* Install mariadb and mysql
+```
+sudo yum install mariadb-server
+sudo yum install mysql
+```
+* Log into mariadb
+```
+sudo systemctl start mariadb
+mysql -u root
+```
+* Make a database
+* https://phoenixnap.com/kb/how-to-create-a-table-in-mysql 
+```
+CREATE DATABASE database_1;
+SHOW DATABASES;
+USE database_1;
+CREATE TABLE recipes(
+  name VARCHAR(255),
+  description TEXT,
+  ingredients TEXT
+);
+SHOW TABLES;
+```
+![image](https://user-images.githubusercontent.com/60114072/220403128-a0ea764a-3eb2-4494-9ad8-be16a019ff10.png)
+![image](https://user-images.githubusercontent.com/60114072/220407149-9e2c096f-6757-4d70-9f4e-04324e3b15fb.png)
+
+* Add recipe to recipes
+```
+INSERT INTO recipes VALUE ("Caprese", "Salad", "Mozzarella/Burrata Cheese, Heirloom Tomatoes, Balsamic Vinegar, Basil, Olive Oil, Salt, Pepper");
+INSERT INTO recipes VALUE ("Cacip e Pepe", "Pasta", "Pasta, Parmigiano Reggiano, Pecorino Romano, Black Pepper, Olive Oil, Butter, Salt, Pasta Water");
+SELECT * FROM recipes;
+```
+![image](https://user-images.githubusercontent.com/60114072/220411486-b4ef0bbd-bedc-4a60-acc1-a608fb52a79f.png)
+
+```
+sudo mysql -u root <recipes.sql/code>
+```
+
+## Set Up u1, u2, and u3
+```
+Set up u1, u2, and u3 with ip addresses
+put on lan - ip = 10.0.5.230,231,232, 233= shared address
+```
+* On u1
+```
+hostnamectl set-hostname u1-sarah
+sudo nano /etc/netplan/*.yaml 
+```
+* Make the nano file match the image below
+```
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens160:
+      dhcp4: no
+      addresses:
+        - 10.0.5.231/24
+      gateway4: 10.0.5.1
+      nameservers:
+        addresses: [10.0.5.1, 8.8.8.8]
+```
+```
+sudo netplan apply
+```
+* On u2
+```
+hostnamectl set-hostname u2-sarah
+sudo nano /etc/netplan/*.yaml 
+```
+```
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens160:
+      dhcp4: no
+      addresses:
+        - 10.0.5.232/24
+      gateway4: 10.0.5.1
+      nameservers:
+        addresses: [10.0.5.1, 8.8.8.8]
+```
+```
+sudo netplan apply
+```
+* On u3
+```
+hostnamectl set-hostname u3-sarah
+sudo nano /etc/netplan/*.yaml 
+```
+```
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens160:
+      dhcp4: no
+      addresses:
+        - 10.0.5.233/24
+      gateway4: 10.0.5.1
+      nameservers:
+        addresses: [10.0.5.1, 8.8.8.8]
+```
+```
+sudo netplan apply
+```
+## Set up Clustering
+* https://www.atlantic.net/vps-hosting/how-to-install-and-configure-mariadb-galera-cluster-on-ubuntu-18-04/
+* https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/
+* https://www.digitalocean.com/community/tutorials/how-to-configure-a-galera-cluster-with-mariadb-on-centos-7-servers
+
+
+
+
+
+
+
+
+
+-1.set up synchronized/redundant databases
+
+mariadb postgress oracle
+
+log in remotely using mysql
+databases represented by a single ip address, associate it with a dif pot 5:20 min in video 1
+wikijs, mediawiki
 -set up clusters
 -set up dns on web servers if using wordpress
+-do not disable selinux
