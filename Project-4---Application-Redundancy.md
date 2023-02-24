@@ -43,11 +43,9 @@ sudo mysql -u root <recipes.sql/code>
 ```
 
 ## Set Up u1, u2, and u3
-```
-Set up u1, u2, and u3 with ip addresses
-put on lan - ip = 10.0.5.230,231,232, 233= shared address
-```
 * On u1
+* On the vcenter homepage, click edit settings, change network adapter 1 to SEC440-01-LAN-sarah.fornaldes
+* Open u1 and enter the following commands
 ```
 hostnamectl set-hostname u1-sarah
 sudo nano /etc/netplan/*.yaml 
@@ -61,7 +59,7 @@ network:
     ens160:
       dhcp4: no
       addresses:
-        - 10.0.5.231/24
+        - 10.0.5.201/24
       gateway4: 10.0.5.1
       nameservers:
         addresses: [10.0.5.1, 8.8.8.8]
@@ -69,7 +67,10 @@ network:
 ```
 sudo netplan apply
 ```
+
 * On u2
+* On the vcenter homepage, click edit settings, change network adapter 1 to SEC440-01-LAN-sarah.fornaldes
+* Open u2 and enter the following commands
 ```
 hostnamectl set-hostname u2-sarah
 sudo nano /etc/netplan/*.yaml 
@@ -82,7 +83,7 @@ network:
     ens160:
       dhcp4: no
       addresses:
-        - 10.0.5.232/24
+        - 10.0.5.202/24
       gateway4: 10.0.5.1
       nameservers:
         addresses: [10.0.5.1, 8.8.8.8]
@@ -90,7 +91,10 @@ network:
 ```
 sudo netplan apply
 ```
+
 * On u3
+* On the vcenter homepage, click edit settings, change network adapter 1 to SEC440-01-LAN-sarah.fornaldes
+* Open u3 and enter the following commands
 ```
 hostnamectl set-hostname u3-sarah
 sudo nano /etc/netplan/*.yaml 
@@ -103,7 +107,7 @@ network:
     ens160:
       dhcp4: no
       addresses:
-        - 10.0.5.233/24
+        - 10.0.5.203/24
       gateway4: 10.0.5.1
       nameservers:
         addresses: [10.0.5.1, 8.8.8.8]
