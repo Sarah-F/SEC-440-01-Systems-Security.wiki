@@ -116,34 +116,6 @@ network:
 sudo netplan apply
 ```
 
-## Set up redundancy (haproxy)
-* On u1
-```
-sudo apt update
-sudo apt install -y haproxy
-sudo nano /etc/haproxy/haproxy.cfg
-```
-* Paste the following at the end of the cfg file
-```
-frontend myweb
-bind *:80
-option tcplog
-mode tcp
-default_backend web-servers
-backend web-servers
-mode tcp
-balance roundrobin
-option tcp-check
-server web01 10.0.5.100:80 check fall 3 rise 2
-server web02 10.0.5.101:80 check fall 3 rise 2
-```
-* Save your nano file and do the following
-```
-sudo systemctl restart haproxy
-sudo systemctl enable haproxy
-sudo systemctl status haproxy
-```
-* Repeat these steps on u2 and u3
 
 ## Set up Clustering
 * https://www.atlantic.net/vps-hosting/how-to-install-and-configure-mariadb-galera-cluster-on-ubuntu-18-04/
