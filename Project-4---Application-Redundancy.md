@@ -83,7 +83,7 @@ sudo apt-get install mysql-server
 * Log into mariadb
 ```
 sudo systemctl start mariadb
-sudo mysql -u root
+sudo mysql -u root -p
 ```
 * Repeat on u2 and u3
 
