@@ -115,6 +115,33 @@ network:
 ```
 sudo netplan apply
 ```
+## Set up haproxy on mysql
+* https://www.digitalocean.com/community/tutorials/how-to-use-haproxy-to-set-up-mysql-load-balancing-3
+* On u1
+* To Prepare MySQL Servers
+```
+mysql -u root -p -e "INSERT INTO mysql.user (Host,User) values ('10.0.6.10','haproxy_check'); FLUSH PRIVILEGES;"
+mysql -u root -p -e "GRANT ALL PRIVILEGES ON *.* TO 'root'@'10.0.6.10' IDENTIFIED BY 'password' WITH GRANT OPTION; FLUSH PRIVILEGES"
+```
+* Install MySQL Client
+* on ha1
+```
+apt-get install mysql-client
+mysql -h 10.0.5.201 -u root -p -e "SHOW DATABASES"
+```
+* Installing HAProxy
+* on ha1
+```
+service haproxy
+```
+
+*Configuring HAProxy
+* on ha1
+```
+nano /etc/haproxy/haproxy.cfg
+```
+
+
 
 
 ## Set up Clustering
