@@ -115,6 +115,121 @@ network:
 ```
 sudo netplan apply
 ```
+
+## Set up Clustering
+* https://www.atlantic.net/vps-hosting/how-to-install-and-configure-mariadb-galera-cluster-on-ubuntu-18-04/
+* https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/
+
+* on u1
+```
+nano /etc/mysql/conf.d/galera.cnf
+```
+* Add the following lines to the nano file
+```
+[mysqld]
+binlog_format=ROW
+default-storage-engine=innodb
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera Provider Configuration
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+
+# Galera Cluster Configuration
+wsrep_cluster_name="galera_cluster"
+wsrep_cluster_address="gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+
+# Galera Synchronization Configuration
+wsrep_sst_method=rsync
+
+# Galera Node Configuration
+wsrep_node_address="10.0.5.201"
+wsrep_node_name="server1"
+```
+
+* on u2
+```
+nano /etc/mysql/conf.d/galera.cnf
+```
+* Add the following lines to the nano file
+```
+[mysqld]
+binlog_format=ROW
+default-storage-engine=innodb
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera Provider Configuration
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+
+# Galera Cluster Configuration
+wsrep_cluster_name="galera_cluster"
+wsrep_cluster_address="gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+
+# Galera Synchronization Configuration
+wsrep_sst_method=rsync
+
+# Galera Node Configuration
+wsrep_node_address="10.0.5.202"
+wsrep_node_name="server2"
+```
+
+* on u3
+```
+nano /etc/mysql/conf.d/galera.cnf
+```
+* Add the following lines to the nano file
+```
+[mysqld]
+binlog_format=ROW
+default-storage-engine=innodb
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera Provider Configuration
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+
+# Galera Cluster Configuration
+wsrep_cluster_name="galera_cluster"
+wsrep_cluster_address="gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+
+# Galera Synchronization Configuration
+wsrep_sst_method=rsync
+
+# Galera Node Configuration
+wsrep_node_address="10.0.5.203"
+wsrep_node_name="server3"
+```
+
+* Save and close the files
+
+###  Initialize the Galera Cluster
+* on u1, u2, u3
+```
+systemctl stop mariadb
+```
+
+* on u1
+```
+galera_new_cluster
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+```
+repeat on u2 and 3
+
+
+
+
+
+
+
+
+
+
+
+
 ## Set up haproxy on mysql
 * https://www.digitalocean.com/community/tutorials/how-to-use-haproxy-to-set-up-mysql-load-balancing-3
 * On u1
@@ -144,10 +259,6 @@ nano /etc/haproxy/haproxy.cfg
 
 
 
-## Set up Clustering
-* https://www.atlantic.net/vps-hosting/how-to-install-and-configure-mariadb-galera-cluster-on-ubuntu-18-04/
-* https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/
-* https://www.digitalocean.com/community/tutorials/how-to-configure-a-galera-cluster-with-mariadb-on-centos-7-servers
 
 
 
