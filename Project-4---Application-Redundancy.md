@@ -1,46 +1,4 @@
 # Project 4 - Application Redundancy
-## Creating a database
-* On xubuntu-lan ssh into web01
-```
-ssh root@10.0.5.100
-```
-* Install mariadb and mysql
-```
-sudo yum install mariadb-server
-sudo yum install mysql
-```
-* Log into mariadb
-```
-sudo systemctl start mariadb
-mysql -u root
-```
-* Make a database
-* https://phoenixnap.com/kb/how-to-create-a-table-in-mysql 
-```
-CREATE DATABASE database_1;
-SHOW DATABASES;
-USE database_1;
-CREATE TABLE recipes(
-  name VARCHAR(255),
-  description TEXT,
-  ingredients TEXT
-);
-SHOW TABLES;
-```
-![image](https://user-images.githubusercontent.com/60114072/220403128-a0ea764a-3eb2-4494-9ad8-be16a019ff10.png)
-![image](https://user-images.githubusercontent.com/60114072/220407149-9e2c096f-6757-4d70-9f4e-04324e3b15fb.png)
-
-* Add recipe to recipes
-```
-INSERT INTO recipes VALUE ("Caprese", "Salad", "Mozzarella/Burrata Cheese, Heirloom Tomatoes, Balsamic Vinegar, Basil, Olive Oil, Salt, Pepper");
-INSERT INTO recipes VALUE ("Cacip e Pepe", "Pasta", "Pasta, Parmigiano Reggiano, Pecorino Romano, Black Pepper, Olive Oil, Butter, Salt, Pasta Water");
-SELECT * FROM recipes;
-```
-![image](https://user-images.githubusercontent.com/60114072/220411486-b4ef0bbd-bedc-4a60-acc1-a608fb52a79f.png)
-
-```
-sudo mysql -u root <recipes.sql/code>
-```
 
 ## Set Up u1, u2, and u3
 * On u1
@@ -115,6 +73,50 @@ network:
 ```
 sudo netplan apply
 ```
+
+## Install mysql and mariadb
+```
+sudo apt-get update
+sudo apt-get install mariadb-server
+sudo apt-get install mysql-server
+```
+* Log into mariadb
+```
+sudo systemctl start mariadb
+sudo mysql -u root
+```
+* Repeat on u2 and u3
+
+## Creating a database
+* Make a database
+* https://phoenixnap.com/kb/how-to-create-a-table-in-mysql 
+```
+CREATE DATABASE database_1;
+SHOW DATABASES;
+USE database_1;
+CREATE TABLE recipes(
+  name VARCHAR(255),
+  description TEXT,
+  ingredients TEXT
+);
+SHOW TABLES;
+```
+![image](https://user-images.githubusercontent.com/60114072/220403128-a0ea764a-3eb2-4494-9ad8-be16a019ff10.png)
+![image](https://user-images.githubusercontent.com/60114072/220407149-9e2c096f-6757-4d70-9f4e-04324e3b15fb.png)
+
+* Add recipe to recipes
+```
+INSERT INTO recipes VALUE ("Caprese", "Salad", "Mozzarella/Burrata Cheese, Heirloom Tomatoes, Balsamic Vinegar, Basil, Olive Oil, Salt, Pepper");
+INSERT INTO recipes VALUE ("Cacip e Pepe", "Pasta", "Pasta, Parmigiano Reggiano, Pecorino Romano, Black Pepper, Olive Oil, Butter, Salt, Pasta Water");
+SELECT * FROM recipes;
+```
+![image](https://user-images.githubusercontent.com/60114072/220411486-b4ef0bbd-bedc-4a60-acc1-a608fb52a79f.png)
+
+```
+sudo mysql -u root <recipes.sql/code>
+```
+
+
 
 ## Set up Clustering
 * https://www.atlantic.net/vps-hosting/how-to-install-and-configure-mariadb-galera-cluster-on-ubuntu-18-04/
