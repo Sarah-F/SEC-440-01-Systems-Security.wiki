@@ -119,11 +119,14 @@ SELECT * FROM recipes;
 * https://www.atlantic.net/vps-hosting/how-to-install-and-configure-mariadb-galera-cluster-on-ubuntu-18-04/
 * https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/
 * https://www.digitalocean.com/community/tutorials/how-to-configure-a-galera-cluster-with-mariadb-on-ubuntu-18-04-servers
+* https://www.mogilowski.net/2020/06/04/installing-galera-cluster-with-mariadb/
 
 * on u1
 ```
 sudo apt install rsync
 sudo nano /etc/mysql/conf.d/galera.cnf
+
+mariadb.conf.d/60-galera.cnf
 ```
 * Add the following lines to the nano file
 ```
@@ -211,6 +214,7 @@ wsrep_node_name="server3"
 ### Open the firewall on every server
 * on u1, u2, u3
 ```
+sudo ufw enable
 sudo ufw status
 sudo ufw allow 3306,4567,4568,4444/tcp
 sudo ufw allow 4567/udp
@@ -228,22 +232,48 @@ sudo systemctl status mysql
 * on u1
 ```
 sudo galera_new_cluster 
-mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size';"
 ```
 
 #### Bring Up the Second Node
 * on u2
 ```
 sudo systemctl start mysql
-mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size';"
 ```
 
 #### Bring Up the Third Node
 * on u3
 ```
 sudo systemctl start mysql
-mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size';"
 ```
+
+
+
+Steps:
+1. Cluster DB
+ - mariadb-server
+ - clustering
+  - native mysql/mariadb clustering
+    or
+  -galera clustering
+2. HAProxy or keepalivd on u1, u2, and u3 to make cliuster redundant (aka single virutal IP)
+  *:3306
+3. Word press or some other tiered webapp
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
