@@ -88,6 +88,7 @@ sudo mysql -u root -p
 * Repeat on u2 and u3
 
 ## Creating a database
+* on u1
 * Make a database
 * https://phoenixnap.com/kb/how-to-create-a-table-in-mysql 
 ```
@@ -112,11 +113,7 @@ SELECT * FROM recipes;
 ```
 ![image](https://user-images.githubusercontent.com/60114072/220411486-b4ef0bbd-bedc-4a60-acc1-a608fb52a79f.png)
 
-```
-sudo mysql -u root <recipes.sql/code>
-```
-
-
+* Repeat on u2 and u3
 
 ## Set up Clustering
 * https://www.atlantic.net/vps-hosting/how-to-install-and-configure-mariadb-galera-cluster-on-ubuntu-18-04/
@@ -220,19 +217,33 @@ sudo ufw allow 4567/udp
 ```
 
 ###  Initialize the Galera Cluster
+#### Stop MariaDB on All Three Servers
 * on u1, u2, u3
 ```
-systemctl stop mariadb
+sudo systemctl stop mysql
+sudo systemctl status mysql
 ```
 
+#### Bring Up the First Node
 * on u1
 ```
-galera_new_cluster
+sudo galera_new_cluster 
 mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 ```
-repeat on u2 and 3
 
+#### Bring Up the Second Node
+* on u2
+```
+sudo systemctl start mysql
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+```
 
+#### Bring Up the Third Node
+* on u3
+```
+sudo systemctl start mysql
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+```
 
 
 
