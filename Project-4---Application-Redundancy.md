@@ -121,10 +121,12 @@ sudo mysql -u root <recipes.sql/code>
 ## Set up Clustering
 * https://www.atlantic.net/vps-hosting/how-to-install-and-configure-mariadb-galera-cluster-on-ubuntu-18-04/
 * https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/
+* https://www.digitalocean.com/community/tutorials/how-to-configure-a-galera-cluster-with-mariadb-on-ubuntu-18-04-servers
 
 * on u1
 ```
-nano /etc/mysql/conf.d/galera.cnf
+sudo apt install rsync
+sudo nano /etc/mysql/conf.d/galera.cnf
 ```
 * Add the following lines to the nano file
 ```
@@ -152,7 +154,8 @@ wsrep_node_name="server1"
 
 * on u2
 ```
-nano /etc/mysql/conf.d/galera.cnf
+sudo apt install rsync
+sudo nano /etc/mysql/conf.d/galera.cnf
 ```
 * Add the following lines to the nano file
 ```
@@ -180,7 +183,8 @@ wsrep_node_name="server2"
 
 * on u3
 ```
-nano /etc/mysql/conf.d/galera.cnf
+sudo apt install rsync
+sudo nano /etc/mysql/conf.d/galera.cnf
 ```
 * Add the following lines to the nano file
 ```
@@ -205,8 +209,15 @@ wsrep_sst_method=rsync
 wsrep_node_address="10.0.5.203"
 wsrep_node_name="server3"
 ```
-
 * Save and close the files
+
+### Open the firewall on every server
+* on u1, u2, u3
+```
+sudo ufw status
+sudo ufw allow 3306,4567,4568,4444/tcp
+sudo ufw allow 4567/udp
+```
 
 ###  Initialize the Galera Cluster
 * on u1, u2, u3
