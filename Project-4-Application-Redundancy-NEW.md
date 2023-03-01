@@ -261,6 +261,37 @@ SELECT * FROM students;
 ```
 <img width="215" alt="Screen Shot 2023-02-28 at 9 22 37 PM" src="https://user-images.githubusercontent.com/60114072/222028776-5e0a67a9-7c89-4622-8787-0e883fc6b21c.png">
 
+## Set up haproxy
+* https://severalnines.com/resources/whitepapers/mysql-load-balancing-with-haproxy/
+* https://bobcares.com/blog/mysql-load-balancing-with-haproxy/
+* https://www.digitalocean.com/community/tutorials/how-to-use-haproxy-to-set-up-mysql-load-balancing-3
+
+### Set up HAproxy user on mysql
+* On u1 (Enter your password where it says <PASSWORD>
+```
+mysql -u root -p; USE mysql; INSERT INTO user (Host,User) values ('10.0.6.10','haproxy_check'); FLUSH PRIVILEGES;
+GRANT ALL PRIVILEGES ON *.* TO 'haroot'@'10.0.6.10' IDENTIFIED BY '<PASSWORD>' WITH GRANT OPTION;flush privileges;
+```
+* On u2 check if you can access the haproxy user
+
+* On ha1
+```
+sudo apt-get install mysql-client
+sudo nano /etc/haproxy/haproxy.cfg
+```
+* Paste the following at the end of the cfg file
+```
+listen mysql-cluster
+bind :3306
+mode tcp
+option mysql-check user haproxy_user
+balance roundrobin
+server mariadb01 10.0.5.201:3306 check fall 3 rise 2
+server mariadb02 10.0.5.202:3306 check fall 3 rise 2
+server mariadb03 10.0.5.203:3306 check fall 3 rise 2
+```
+* on ha1
+
 
 
 
