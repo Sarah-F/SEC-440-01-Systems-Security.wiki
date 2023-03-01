@@ -74,7 +74,179 @@ network:
 sudo netplan apply
 ```
 
+## Setting up Mariadb and Cluster Configuration
+* https://cloudinfrastructureservices.co.uk/how-to-setup-mariadb-clustering-on-ubuntu-20-04/
+
+### Installing MariaDB on All Nodes
+* On u1
+```
+sudo apt-get install mariadb-server -y
+sudo systemctl start mariadb
+sudo systemctl status mariadb
+mysql_secure_installation
+
+Enter current password for root (enter for none):
+Switch to unix_socket authentication [Y/n] n
+Change the root password? [Y/n] Y
+New password:
+Re-enter new password:
+Remove anonymous users? [Y/n] Y
+Disallow root login remotely? [Y/n] Y
+Remove test database and access to it? [Y/n] Y
+Reload privilege tables now? [Y/n] Y
+```
+* Repeat on u2 and u3
+
+### Configuring Galera Cluster
+#### Configuring Node 1
+* on u1
+```
+nano /etc/mysql/conf.d/galera.cnf
+```
+* Add the following lines to the cnf file
+```
+[mysqld]
+binlog_format=ROW
+default-storage-engine=innodb
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera Provider Configuration
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+
+# Galera Cluster Configuration
+wsrep_cluster_name="galera_cluster"
+wsrep_cluster_address="gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+
+# Galera Synchronization Configuration
+wsrep_sst_method=rsync
+
+# Galera Node Configuration
+wsrep_node_address="10.0.5.201"
+wsrep_node_name="mariadb01"
+```
+* Save and close the file when you are finished.
+
+#### Configuring Node 2
+* on u2
+```
+nano /etc/mysql/conf.d/galera.cnf
+```
+* Add the following lines to the cnf file
+```
+[mysqld]
+binlog_format=ROW
+default-storage-engine=innodb
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera Provider Configuration
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+
+# Galera Cluster Configuration
+wsrep_cluster_name="galera_cluster"
+wsrep_cluster_address="gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+
+# Galera Synchronization Configuration
+wsrep_sst_method=rsync
+
+# Galera Node Configuration
+wsrep_node_address="10.0.5.202"
+wsrep_node_name="mariadb02"
+```
+* Save and close the file when you are finished.
+
+#### Configuring Node 2
+* on u2
+```
+nano /etc/mysql/conf.d/galera.cnf
+```
+* Add the following lines to the cnf file
+```
+[mysqld]
+binlog_format=ROW
+default-storage-engine=innodb
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera Provider Configuration
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+
+# Galera Cluster Configuration
+wsrep_cluster_name="galera_cluster"
+wsrep_cluster_address="gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+
+# Galera Synchronization Configuration
+wsrep_sst_method=rsync
+
+# Galera Node Configuration
+wsrep_node_address="10.0.5.203"
+wsrep_node_name="mariadb03"
+```
+* Save and close the file when you are finished.
+
+### Starting the Galera Cluster
+#### Stop MariaDB on All Nodes
+* on u1, u2, u3
+```
+sudo systemctl stop mariadb
+sudo systemctl status mariadb
+```
+
+#### Start the First Node
+* on u1
+```
+galera_new_cluster
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+```
+
+#### Start the Second Node
+* on u2
+```
+systemctl start mariadb
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+```
+
+#### Start the Third Node
+* on u3
+```
+systemctl start mariadb
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+```
+
+### Verify Replication
+#### Create a Database and Table on the First Node
+* on u1
+```
+mysql -u root -p
+CREATE DATABASE classdb;
+USE classdb;
+CREATE TABLE students (id int, name varchar(20), surname varchar(20));
+INSERT INTO students VALUES (1,"vyom","patel");
+INSERT INTO students VALUES (2,"raj","shah");
+SELECT * FROM students;
+```
+
+#### Verify Replication on the Second and Third Node
+* on u2
+```
+mysql -u root -p
+SHOW DATABASES;
+USE classdb;
+SELECT * FROM students;
+INSERT INTO students VALUES (3,"nisha","sharma");
+```
+
+* on u3
+```
+mysql -u root -p
+USE classdb;
+SHOW TABLES;
+SELECT * FROM students;
+```
 
 
 
-https://cloudinfrastructureservices.co.uk/how-to-setup-mariadb-clustering-on-ubuntu-20-04/
