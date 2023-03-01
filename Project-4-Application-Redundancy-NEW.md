@@ -102,7 +102,7 @@ Reload privilege tables now? [Y/n] Y
 #### Configuring Node 1
 * on u1
 ```
-nano /etc/mysql/conf.d/galera.cnf
+sudo nano /etc/mysql/conf.d/galera.cnf
 ```
 * Add the following lines to the cnf file
 ```
@@ -132,7 +132,7 @@ wsrep_node_name="mariadb01"
 #### Configuring Node 2
 * on u2
 ```
-nano /etc/mysql/conf.d/galera.cnf
+sudo nano /etc/mysql/conf.d/galera.cnf
 ```
 * Add the following lines to the cnf file
 ```
@@ -162,7 +162,7 @@ wsrep_node_name="mariadb02"
 #### Configuring Node 2
 * on u2
 ```
-nano /etc/mysql/conf.d/galera.cnf
+sudo nano /etc/mysql/conf.d/galera.cnf
 ```
 * Add the following lines to the cnf file
 ```
