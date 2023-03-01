@@ -304,7 +304,7 @@ mysql -h 10.0.5.201 -u root -p -e "SHOW DATABASES"
 service haproxy
 ```
 
-*Configuring HAProxy
+* Configuring HAProxy
 * on ha1
 ```
 nano /etc/haproxy/haproxy.cfg
