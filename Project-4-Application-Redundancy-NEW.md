@@ -80,10 +80,11 @@ sudo netplan apply
 ### Installing MariaDB on All Nodes
 * On u1
 ```
+sudo apt-get update
 sudo apt-get install mariadb-server -y
 sudo systemctl start mariadb
 sudo systemctl status mariadb
-mysql_secure_installation
+sudo mysql_secure_installation
 
 Enter current password for root (enter for none):
 Switch to unix_socket authentication [Y/n] n
