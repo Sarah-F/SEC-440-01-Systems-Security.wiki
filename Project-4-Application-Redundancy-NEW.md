@@ -200,7 +200,7 @@ sudo systemctl status mariadb
 #### Start the First Node
 * on u1
 ```
-galera_new_cluster
+sudo galera_new_cluster
 mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 ```
 
@@ -208,6 +208,7 @@ mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 * on u2
 ```
 systemctl start mariadb
+sudo systemctl status mariadb
 mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 ```
 
@@ -215,6 +216,7 @@ mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 * on u3
 ```
 systemctl start mariadb
+sudo systemctl status mariadb
 mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 ```
 
@@ -224,12 +226,16 @@ mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 ```
 mysql -u root -p
 CREATE DATABASE classdb;
+SHOW DATABASES;
 USE classdb;
 CREATE TABLE students (id int, name varchar(20), surname varchar(20));
+SHOW TABLES;
 INSERT INTO students VALUES (1,"vyom","patel");
 INSERT INTO students VALUES (2,"raj","shah");
 SELECT * FROM students;
 ```
+<img width="192" alt="Screen Shot 2023-02-28 at 9 18 38 PM" src="https://user-images.githubusercontent.com/60114072/222028227-f5187e58-404a-44b2-9bd7-6b7444e74ba0.png">
+
 
 #### Verify Replication on the Second and Third Node
 * on u2
@@ -239,15 +245,36 @@ SHOW DATABASES;
 USE classdb;
 SELECT * FROM students;
 INSERT INTO students VALUES (3,"nisha","sharma");
+SELECT * FROM students;
 ```
+<img width="149" alt="Screen Shot 2023-02-28 at 9 19 40 PM" src="https://user-images.githubusercontent.com/60114072/222028361-9ce105cb-4212-462e-8c45-949ff3488f69.png">
+<img width="180" alt="Screen Shot 2023-02-28 at 9 20 26 PM" src="https://user-images.githubusercontent.com/60114072/222028480-ad6d0467-1242-4db7-bf31-37b6306ddf1c.png">
+<img width="187" alt="Screen Shot 2023-02-28 at 9 21 25 PM" src="https://user-images.githubusercontent.com/60114072/222028604-1d9371fd-15b6-432f-84dd-0a201a342379.png">
 
 * on u3
 ```
 mysql -u root -p
+SHOW DATABASES;
 USE classdb;
 SHOW TABLES;
 SELECT * FROM students;
 ```
+<img width="215" alt="Screen Shot 2023-02-28 at 9 22 37 PM" src="https://user-images.githubusercontent.com/60114072/222028776-5e0a67a9-7c89-4622-8787-0e883fc6b21c.png">
+
+
+
+
+Steps:
+1. Cluster DB
+ - mariadb-server
+ - clustering
+  - native mysql/mariadb clustering
+    or
+  -galera clustering
+2. HAProxy or keepalivd on u1, u2, and u3 to make cliuster redundant (aka single virutal IP)
+  *:3306
+3. Word press or some other tiered webapp
+
 
 
 
