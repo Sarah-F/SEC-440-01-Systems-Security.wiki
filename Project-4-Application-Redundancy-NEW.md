@@ -276,19 +276,21 @@ GRANT ALL PRIVILEGES ON *.* TO 'haproxy_root'@'10.0.6.10' IDENTIFIED BY '<PASSWO
 
 * On ha1
 ```
+sed -i "s/ENABLED=0/ENABLED=1/" /etc/default/haproxy
+service haproxy
 sudo apt-get install mysql-client
 sudo nano /etc/haproxy/haproxy.cfg
 ```
 * Paste the following at the end of the cfg file
 ```
 listen mysql-cluster
-bind :3306
+bind *:3306
 mode tcp
 option mysql-check user haproxy_user
 balance roundrobin
-server mariadb01 10.0.5.201:3306 check fall 3 rise 2
-server mariadb02 10.0.5.202:3306 check fall 3 rise 2
-server mariadb03 10.0.5.203:3306 check fall 3 rise 2
+server mysql-1 10.0.5.201:3306 check fall 3 rise 2
+server mysql-2 10.0.5.202:3306 check fall 3 rise 2
+server mysql-3 10.0.5.203:3306 check fall 3 rise 2
 ```
 * Save file and exit
 * on ha1
