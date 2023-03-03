@@ -270,7 +270,7 @@ SELECT * FROM students;
 * On u1 (Enter your password where it says <PASSWORD>
 ```
 mysql -u root -p; USE mysql; INSERT INTO user (Host,User) values ('10.0.6.10','haproxy_check'); FLUSH PRIVILEGES;
-GRANT ALL PRIVILEGES ON *.* TO 'haroot'@'10.0.6.10' IDENTIFIED BY '<PASSWORD>' WITH GRANT OPTION;flush privileges;
+GRANT ALL PRIVILEGES ON *.* TO 'haproxy_root'@'10.0.6.10' IDENTIFIED BY '<PASSWORD>' WITH GRANT OPTION;flush privileges;
 ```
 * On u2 check if you can access the haproxy user
 
@@ -290,7 +290,38 @@ server mariadb01 10.0.5.201:3306 check fall 3 rise 2
 server mariadb02 10.0.5.202:3306 check fall 3 rise 2
 server mariadb03 10.0.5.203:3306 check fall 3 rise 2
 ```
+* Save file and exit
 * on ha1
+```
+service haproxy start
+mysql -h 127.0.0.1 -u haproxy_root -p -e "SHOW DATABASES"
+```
+
+## Testing Load Balancing and Failover
+* on ha1
+```
+mysql -h 127.0.0.1 -u haproxy_root -p -e "show variables like 'server_id'"
+mysql -h 127.0.0.1 -u haproxy_root -p -e "show variables like 'server_id'"
+mysql -h 127.0.0.1 -u haproxy_root -p -e "show variables like 'server_id'"
+```
+
+* on ha1
+```
+nano /etc/haproxy/haproxy.cfg
+server mariadb02 10.0.5.202:3306 check weight 2
+```
+* Save the file, exit
+```
+service haproxy reload
+```
+* Query for the server_id multiple times.
+```
+for i in `seq 1 6`
+do
+mysql -h 127.0.0.1 -u haproxy_root -ppassword -e "show variables like 'server_id'"
+done
+```
+
 
 
 
