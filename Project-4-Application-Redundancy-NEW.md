@@ -265,18 +265,21 @@ SELECT * FROM students;
 * https://severalnines.com/resources/whitepapers/mysql-load-balancing-with-haproxy/
 * https://bobcares.com/blog/mysql-load-balancing-with-haproxy/
 * https://www.digitalocean.com/community/tutorials/how-to-use-haproxy-to-set-up-mysql-load-balancing-3
+https://towardsdatascience.com/high-availability-mysql-cluster-with-load-balancing-using-haproxy-and-heartbeat-40a16e134691
 
 ### Set up HAproxy user on mysql
-* On u1 (Enter your password where it says <PASSWORD>
+* On u1 (Enter your password where it says <PASSWORD>)
 ```
-mysql -u root -p; USE mysql; INSERT INTO user (Host,User) values ('10.0.6.10','haproxy_check'); FLUSH PRIVILEGES;
+mysql -u root -p; CREATE USER 'haproxy_check'@'10.0.6.10'; FLUSH PRIVILAGES;
 GRANT ALL PRIVILEGES ON *.* TO 'haproxy_root'@'10.0.6.10' IDENTIFIED BY '<PASSWORD>' WITH GRANT OPTION;flush privileges;
+mysql -u root -p -e "SELECT User, Host FROM mysql.user"
 ```
-* On u2 check if you can access the haproxy user
+![image](https://user-images.githubusercontent.com/60114072/223506494-707f26ce-e0e4-443f-8810-2d6e8ebae9dc.png)
+* Repeat on u2 and u3
 
 * On ha1
 ```
-sudi sed -i "s/ENABLED=0/ENABLED=1/" /etc/default/haproxy
+sudo sed -i "s/ENABLED=0/ENABLED=1/" /etc/default/haproxy
 service haproxy
 sudo apt-get install mysql-client
 sudo nano /etc/haproxy/haproxy.cfg
@@ -312,7 +315,7 @@ sudo systemctl restart mysql
 ```
 service haproxy start
 service haproxy status
-mysql -h 10.0.5.201 -u haproxy_root -p -e "SHOW DATABASES"
+mysql -h 0.0.0.0 -u haproxy_check -p -e "SHOW DATABASES"
 ```
 
 
@@ -325,9 +328,9 @@ mysql -h 10.0.5.201 -u haproxy_root -p -e "SHOW DATABASES"
 ## Testing Load Balancing and Failover
 * on ha1
 ```
-mysql -h 127.0.0.1 -u haproxy_root -p -e "show variables like 'server_id'"
-mysql -h 127.0.0.1 -u haproxy_root -p -e "show variables like 'server_id'"
-mysql -h 127.0.0.1 -u haproxy_root -p -e "show variables like 'server_id'"
+mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'server_id'"
+mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'server_id'"
+mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'server_id'"
 ```
 
 * on ha1
