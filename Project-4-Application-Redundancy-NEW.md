@@ -295,12 +295,32 @@ server mysql-2 10.0.5.202:3306 check fall 3 rise 2
 server mysql-3 10.0.5.203:3306 check fall 3 rise 2
 ```
 * Save file and exit
+
+* On u1, u2, and u3
+```
+ss tulpn
+cd /etc/mysql
+ls
+grep -H "127.0.0.1" */*
+sudo nano mariadb.conf.d/50-server.cnf
+~change bind address to 0.0.0.0
+~save and exit the file
+sudo systemctl restart mysql
+```
+
 * on ha1
 ```
 service haproxy start
 service haproxy status
-mysql -h 127.0.0.1 -u haproxy_root -p -e "SHOW DATABASES"
+mysql -h 0.0.0.0 -u haproxy_root -p -e "SHOW DATABASES"
 ```
+
+
+
+
+
+
+
 
 ## Testing Load Balancing and Failover
 * on ha1
