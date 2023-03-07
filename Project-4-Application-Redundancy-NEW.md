@@ -277,7 +277,7 @@ mysql -u root -p -e "SELECT User, Host FROM mysql.user"
 ![image](https://user-images.githubusercontent.com/60114072/223506494-707f26ce-e0e4-443f-8810-2d6e8ebae9dc.png)
 * Repeat on u2 and u3
 
-* On ha1
+* On ha1 and ha2
 ```
 sudo sed -i "s/ENABLED=0/ENABLED=1/" /etc/default/haproxy
 service haproxy
@@ -311,59 +311,31 @@ sudo nano mariadb.conf.d/50-server.cnf
 sudo systemctl restart mysql
 ```
 
-* on ha1
+* on ha1 and ha2
 ```
-service haproxy start
+sudo service haproxy start
 service haproxy status
-mysql -h 0.0.0.0 -u haproxy_check -p -e "SHOW DATABASES"
+reboot
+mysql -h 0.0.0.0 -u haproxy_check -e "SHOW DATABASES"
 ```
-
-
-
-
-
-
+<img width="721" alt="Screen Shot 2023-03-07 at 2 12 06 PM" src="https://user-images.githubusercontent.com/60114072/223526578-75325b8c-3348-4dd3-b770-a18a188091ac.png">
 
 
 ## Testing Load Balancing and Failover
-* on ha1
+* on ha1 and ha2
 ```
-mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'server_id'"
-mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'server_id'"
-mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'server_id'"
+mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'hostname'"
+mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'hostname'"
+mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'hostname'"
 ```
+<img width="875" alt="Screen Shot 2023-03-07 at 2 14 47 PM" src="https://user-images.githubusercontent.com/60114072/223527106-3a471df6-53b0-4460-956f-6c65d0b7d6b0.png">
 
-* on ha1
-```
-nano /etc/haproxy/haproxy.cfg
-server mariadb02 10.0.5.202:3306 check weight 2
-```
-* Save the file, exit
-```
-service haproxy reload
-```
-* Query for the server_id multiple times.
-```
-for i in `seq 1 6`
-do
-mysql -h 127.0.0.1 -u haproxy_root -ppassword -e "show variables like 'server_id'"
-done
-```
+## Set Up Wordpress
 
 
 
 
 
-Steps:
-1. Cluster DB
- - mariadb-server
- - clustering
-  - native mysql/mariadb clustering
-    or
-  -galera clustering
-2. HAProxy or keepalivd on u1, u2, and u3 to make cliuster redundant (aka single virutal IP)
-  *:3306
-3. Word press or some other tiered webapp
 
 
 
