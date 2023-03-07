@@ -312,7 +312,7 @@ sudo systemctl restart mysql
 ```
 service haproxy start
 service haproxy status
-mysql -h 0.0.0.0 -u haproxy_root -p -e "SHOW DATABASES"
+mysql -h 10.0.5.201 -u haproxy_root -p -e "SHOW DATABASES"
 ```
 
 
