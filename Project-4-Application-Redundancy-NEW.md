@@ -332,8 +332,8 @@ mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'hostname'"
 
 ## Set Up Wordpress
 
-
-
+Add hostname to hosts file
+https://support.solarwinds.com/SuccessCenter/s/article/Edit-the-host-file-to-add-static-entry-for-hosts-that-are-not-resolving-by-DNS-EDIT?language=en_US
 
 
 
