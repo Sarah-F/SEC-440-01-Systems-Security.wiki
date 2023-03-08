@@ -342,63 +342,8 @@ cat /etc/hosts
 ```
 <img width="441" alt="Screen Shot 2023-03-07 at 9 07 36 PM" src="https://user-images.githubusercontent.com/60114072/223600994-a91cfb42-64f1-4bf1-b886-9b54f297e6e8.png">
 
-### Installing and running a WordPress website on an Ubuntu machine requires a few steps. Here's a guide to help you:
-* Update the Ubuntu machine, Install the LAMP stack:
-* on web
-```
-sudo apt-get update
-sudo apt-get upgrade
-sudo apt-get install apache2 mysql-server php libapache2-mod-php php-mysql
-```
-* Configure MySQL:
-```
-sudo mysql -u root
-exit
-```
-* Download and extract WordPress:
-```
-cd /tmp
-curl -O https://wordpress.org/latest.tar.gz
-tar xzvf latest.tar.gz
-```
+### Installing Django
 
-* Create a new MySQL database and user for WordPress: (put your password where password is)
-```
-mysql -u root -p
-CREATE DATABASE wordpress;
-CREATE USER 'wordpressuser'@'localhost' IDENTIFIED BY 'password';
-GRANT ALL PRIVILEGES ON wordpress.* TO 'wordpressuser'@'localhost';
-FLUSH PRIVILEGES;
-SHOW DATABASES;
-exit;
-```
-* Configure WordPress:
-```
-cd /tmp/wordpress
-cp wp-config-sample.php wp-config.php
-nano wp-config.php
-```
-* Edit the following lines:  (put your password where password is)
-```
-define('DB_NAME', 'wordpress');
-define('DB_USER', 'wordpressuser');
-define('DB_PASSWORD', 'password');
-```
-* Move the WordPress files to the web root directory:
-```
-sudo rsync -avP /tmp/wordpress/ /var/www/html/
-```
-* Set the appropriate permissions:
-```
-sudo chown -R www-data:www-data /var/www/html/
-sudo chmod -R 755 /var/www/html/
-```
-
-* Access WordPress on your web browser:
-http://10.0.5.100
-
-
-
-
-
-
+* https://pypi.org/project/django-mysql/
+* https://www.geeksforgeeks.org/how-to-integrate-mysql-database-with-django/
+* https://docs.djangoproject.com/en/4.1/ref/databases/
