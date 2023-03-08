@@ -352,7 +352,8 @@ sudo apt-get install apache2 mysql-server php libapache2-mod-php php-mysql
 ```
 * Configure MySQL:
 ```
-sudo mysql_secure_installation
+sudo mysql -u root
+exit
 ```
 * Download and extract WordPress:
 ```
@@ -361,13 +362,14 @@ curl -O https://wordpress.org/latest.tar.gz
 tar xzvf latest.tar.gz
 ```
 
-* Create a new MySQL database and user for WordPress:
+* Create a new MySQL database and user for WordPress: (put your password where password is)
 ```
 mysql -u root -p
 CREATE DATABASE wordpress;
 CREATE USER 'wordpressuser'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON wordpress.* TO 'wordpressuser'@'localhost';
 FLUSH PRIVILEGES;
+SHOW DATABASES;
 exit;
 ```
 * Configure WordPress:
@@ -376,7 +378,7 @@ cd /tmp/wordpress
 cp wp-config-sample.php wp-config.php
 nano wp-config.php
 ```
-* Edit the following lines:
+* Edit the following lines:  (put your password where password is)
 ```
 define('DB_NAME', 'wordpress');
 define('DB_USER', 'wordpressuser');
