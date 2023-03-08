@@ -320,7 +320,6 @@ mysql -h 0.0.0.0 -u haproxy_check -e "SHOW DATABASES"
 ```
 <img width="721" alt="Screen Shot 2023-03-07 at 2 12 06 PM" src="https://user-images.githubusercontent.com/60114072/223526578-75325b8c-3348-4dd3-b770-a18a188091ac.png">
 
-
 ## Testing Load Balancing and Failover
 * on ha1 and ha2
 ```
@@ -330,27 +329,27 @@ mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'hostname'"
 ```
 <img width="875" alt="Screen Shot 2023-03-07 at 2 14 47 PM" src="https://user-images.githubusercontent.com/60114072/223527106-3a471df6-53b0-4460-956f-6c65d0b7d6b0.png">
 
+### mysql on web01
+* I tried the command above on web01 and was able to access mysql
+<img width="912" alt="Screen Shot 2023-03-07 at 8 45 07 PM" src="https://user-images.githubusercontent.com/60114072/223598046-f4c2c0c4-7695-4fad-a6bf-d073ab18b7a9.png">
+
 ## Set Up Wordpress
+* Open xubuntu-wan
+```
+sudo nano /etc/hosts
+~ add 10.0.17.100    web-cluster.sarah.local
+cat /etc/hosts
+```
+<img width="441" alt="Screen Shot 2023-03-07 at 9 07 36 PM" src="https://user-images.githubusercontent.com/60114072/223600994-a91cfb42-64f1-4bf1-b886-9b54f297e6e8.png">
 
-Add hostname to hosts file
-https://support.solarwinds.com/SuccessCenter/s/article/Edit-the-host-file-to-add-static-entry-for-hosts-that-are-not-resolving-by-DNS-EDIT?language=en_US
-
-
-
-
-
-
-
-
-Installing and running a WordPress website on an Ubuntu machine requires a few steps. Here's a guide to help you:
-
+### Installing and running a WordPress website on an Ubuntu machine requires a few steps. Here's a guide to help you:
 * Update the Ubuntu machine, Install the LAMP stack:
 * on web
 ```
 sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get install apache2 mysql-server php libapache2-mod-php php-mysql
-
+```
 * Configure MySQL:
 ```
 sudo mysql_secure_installation
