@@ -364,9 +364,19 @@ exit
 ```
 #### Step 2 — Creating a MySQL Option File
 ```
+sudo apt install python3-pip
 pip install django
 sudo nano /etc/mysql/my.cnf
-~ file config
+```
+* Enter the following lines in the cnf file
+```
+[client]
+database = blog_data
+user = djangouser
+password = your_actual_password
+default-character-set = utf8
+```
+* Save and exit the file
 sudo systemctl daemon-reload
 sudo systemctl restart mysql
 ```
