@@ -343,7 +343,55 @@ cat /etc/hosts
 <img width="441" alt="Screen Shot 2023-03-07 at 9 07 36 PM" src="https://user-images.githubusercontent.com/60114072/223600994-a91cfb42-64f1-4bf1-b886-9b54f297e6e8.png">
 
 ### Installing Django
-
 * https://pypi.org/project/django-mysql/
 * https://www.geeksforgeeks.org/how-to-integrate-mysql-database-with-django/
 * https://docs.djangoproject.com/en/4.1/ref/databases/
+#### Step 1 — Creating the Database
+
+* On xubuntu-wan
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install mysql-server php libapache2-mod-php php-mysql
+sudo apt-get install mysql-server
+mysql -u root
+CREATE DATABASE blog_data;
+SHOW DATABASES;
+CREATE USER 'djangouser'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+GRANT ALL ON blog_data.* TO 'djangouser'@'localhost';
+FLUSH PRIVILEGES;
+exit
+```
+#### Step 2 — Creating a MySQL Option File
+```
+pip install django
+sudo nano /etc/mysql/my.cnf
+~ file config
+sudo systemctl daemon-reload
+sudo systemctl restart mysql
+```
+#### Step 3 — Creating the Initial Django Project Skeleton
+```
+mkdir my_blog_app
+cd my_blog_app
+python3 -m venv env
+. env/bin/activate
+
+django-admin startproject blog
+cd blog
+ls
+```
+
+#### Step 4 — Installing MySQL Database Connector
+```
+sudo apt install libmysqlclient-dev default-libmysqlclient-dev
+pip install wheel
+pip install wheel
+```
+
+#### Step 5 — Editing Settings
+```
+nano ~/my_blog_app/blog/blog/settings.py
+~file config
+
+
