@@ -337,7 +337,7 @@ mysql -h 0.0.0.0 -u haproxy_check -p -e  "show variables like 'hostname'"
 * Open xubuntu-wan
 ```
 sudo nano /etc/hosts
-~ add 10.0.17.100    web-cluster.sarah.local
+~ add 10.0.5.100    web-cluster.sarah.local
 cat /etc/hosts
 ```
 <img width="441" alt="Screen Shot 2023-03-07 at 9 07 36 PM" src="https://user-images.githubusercontent.com/60114072/223600994-a91cfb42-64f1-4bf1-b886-9b54f297e6e8.png">
@@ -418,19 +418,22 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 * Scroll up and find ``` ALLOWED_HOSTS = [] ``` and add your web server ip addr
 <img width="222" alt="Screen Shot 2023-03-08 at 8 49 41 PM" src="https://user-images.githubusercontent.com/60114072/223894673-593699fd-64b5-4988-945c-c634e7155832.png">
+<img width="246" alt="Screen Shot 2023-03-08 at 9 06 24 PM" src="https://user-images.githubusercontent.com/60114072/223897124-c78d7f3f-8697-4474-ba26-ae0b78c770db.png">
+<img width="479" alt="Screen Shot 2023-03-08 at 9 05 53 PM" src="https://user-images.githubusercontent.com/60114072/223897182-87826737-d6d5-4ea0-be96-b4094eedf4ed.png">
+
 
 * Add ```import os``` above ```from pathlib import Path```
 <img width="219" alt="Screen Shot 2023-03-08 at 8 53 15 PM" src="https://user-images.githubusercontent.com/60114072/223895245-d677fac6-684b-4fb9-92e9-fb8b0c196608.png">
 
 * Next find the databases section (first image) and make the changes in the second image
 <img width="419" alt="Screen Shot 2023-03-08 at 8 52 42 PM" src="https://user-images.githubusercontent.com/60114072/223895166-42545b7e-b942-4349-9456-e52c720499a4.png">
-
+<img width="408" alt="Screen Shot 2023-03-08 at 8 59 07 PM" src="https://user-images.githubusercontent.com/60114072/223896164-f5f0a77b-4177-41b9-94dc-b926a3b0b857.png">
+* Changes written below
 ```
 'ENGINE': 'django.db.backends.mysql',
     	'OPTIONS': {
         	'read_default_file': '/etc/mysql/my.cnf',
     	},
-
 ```
 
 * Save and exit the file
