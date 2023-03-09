@@ -416,4 +416,39 @@ nano ~/my_blog_app/blog/blog/settings.py
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 ```
 
+* Scroll up and find ``` ALLOWED_HOSTS = [] ``` and add your web server ip addr
+<img width="222" alt="Screen Shot 2023-03-08 at 8 49 41 PM" src="https://user-images.githubusercontent.com/60114072/223894673-593699fd-64b5-4988-945c-c634e7155832.png">
 
+* Add ```import os``` above ```from pathlib import Path```
+<img width="219" alt="Screen Shot 2023-03-08 at 8 53 15 PM" src="https://user-images.githubusercontent.com/60114072/223895245-d677fac6-684b-4fb9-92e9-fb8b0c196608.png">
+
+* Next find the databases section (first image) and make the changes in the second image
+<img width="419" alt="Screen Shot 2023-03-08 at 8 52 42 PM" src="https://user-images.githubusercontent.com/60114072/223895166-42545b7e-b942-4349-9456-e52c720499a4.png">
+
+```
+'ENGINE': 'django.db.backends.mysql',
+    	'OPTIONS': {
+        	'read_default_file': '/etc/mysql/my.cnf',
+    	},
+
+```
+
+* Save and exit the file
+
+```
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+#### Step 6 — Adjusting Firewall Settings
+```
+sudo ufw allow 8000
+sudo ufw status
+```
+
+#### Step 7 — Testing MySQL Connection to Application
+```
+cd ~/my_blog_app/blog/
+python manage.py runserver 10.0.6.10:8000
+```
