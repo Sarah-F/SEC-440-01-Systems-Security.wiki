@@ -457,3 +457,77 @@ sudo ufw status
 cd ~/my_blog_app/blog/
 python manage.py runserver 10.0.6.10:8000
 ```
+
+
+
+
+
+
+
+
+
+
+## Creating a php web app that connects to a remote mysql database
+* on xubuntu-lan ssh to web01
+```
+ssh root@10.0.5.100
+```
+
+To make sure that your web server is properly configured to handle PHP files. You can check if PHP is installed and running on your server by creating a new PHP file with the following code:
+```
+cd /var/www/html
+ls
+sudo nano info.php
+```
+* Copy and paste the following in the index.pho
+```
+<?php
+phpinfo();
+?>
+```
+
+
+* Create a PHP file with the necessary HTML and PHP code to display a form for the user to enter their database credentials. Use the PHP mysqli_connect() function to connect to the remote MySQL database on port 3306.
+```
+cd /var/www/html
+ls
+sudo nano connect.php
+```
+* Copy and paste the following in the index.pho
+```
+// Replace the variables with your actual database credentials
+$servername = "remote_server_name";
+$username = "database_username";
+$password = "database_password";
+$dbname = "database_name";
+
+// Create connection
+$conn = mysqli_connect($servername, $username, $password, $dbname, 3306);
+
+// Check connection
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+// Execute a query
+$sql = "SELECT * FROM table_name";
+$result = mysqli_query($conn, $sql);
+
+// Process the results
+if (mysqli_num_rows($result) > 0) {
+    while($row = mysqli_fetch_assoc($result)) {
+        echo "ID: " . $row["id"]. " - Name: " . $row["name"]. "<br>";
+    }
+} else {
+    echo "0 results";
+}
+
+// Close the connection
+mysqli_close($conn);
+
+```
+
+
+
+
+
