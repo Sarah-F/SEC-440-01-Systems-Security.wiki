@@ -385,24 +385,35 @@ sudo systemctl restart mysql
 ```
 mkdir my_blog_app
 cd my_blog_app
+sudo apt install python3.10-venv
 python3 -m venv env
 . env/bin/activate
-
+pip install django
 django-admin startproject blog
 cd blog
 ls
 ```
+<img width="516" alt="Screen Shot 2023-03-08 at 8 43 13 PM" src="https://user-images.githubusercontent.com/60114072/223893692-1f158cc1-05e1-430e-bc53-78e38be9b4fe.png">
+
 
 #### Step 4 — Installing MySQL Database Connector
 ```
 sudo apt install libmysqlclient-dev default-libmysqlclient-dev
 pip install wheel
-pip install wheel
+pip install mysqlclient
 ```
+<img width="577" alt="Screen Shot 2023-03-08 at 8 45 01 PM" src="https://user-images.githubusercontent.com/60114072/223893946-0ca6a6d0-4f37-4784-af84-f54c860dc481.png">
 
 #### Step 5 — Editing Settings
 ```
 nano ~/my_blog_app/blog/blog/settings.py
-~file config
+```
+* Change time zone from ``` 'UTC' ``` to ``` 'America/New_York '```
+<img width="265" alt="Screen Shot 2023-03-08 at 8 46 27 PM" src="https://user-images.githubusercontent.com/60114072/223894180-3c91f7b5-3a3d-4ac2-a2f7-33e93f36b783.png">
+
+* Go to the end of the settings.py file and add STATIC_ROOT:, under static_url add the following
+```
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+```
 
 
