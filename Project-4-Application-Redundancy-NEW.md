@@ -427,7 +427,9 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 * Next find the databases section (first image) and make the changes in the second image
 <img width="419" alt="Screen Shot 2023-03-08 at 8 52 42 PM" src="https://user-images.githubusercontent.com/60114072/223895166-42545b7e-b942-4349-9456-e52c720499a4.png">
-<img width="408" alt="Screen Shot 2023-03-08 at 8 59 07 PM" src="https://user-images.githubusercontent.com/60114072/223896164-f5f0a77b-4177-41b9-94dc-b926a3b0b857.png">
+<img width="560" alt="Screen Shot 2023-03-08 at 11 48 00 PM" src="https://user-images.githubusercontent.com/60114072/223919859-b6ba2412-75e2-4267-98a6-91b087e7da6a.png">
+
+
 * Changes written below
 ```
 'ENGINE': 'django.db.backends.mysql',
