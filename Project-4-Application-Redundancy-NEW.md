@@ -368,7 +368,7 @@ sudo apt install python3-pip
 pip install django
 sudo nano /etc/mysql/my.cnf
 ```
-* Enter the following lines in the cnf file
+* Enter the following lines in the cnf file (replace your_actual_password with your password)
 ```
 [client]
 database = blog_data
@@ -377,6 +377,7 @@ password = your_actual_password
 default-character-set = utf8
 ```
 * Save and exit the file
+```
 sudo systemctl daemon-reload
 sudo systemctl restart mysql
 ```
