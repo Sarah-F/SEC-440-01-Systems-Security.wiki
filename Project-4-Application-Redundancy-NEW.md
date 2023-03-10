@@ -531,3 +531,44 @@ mysqli_close($conn);
 
 
 
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Tables</title>
+</head>
+<body>
+    <h1>Database Tables</h1>
+    <ul>
+        <?php
+            // Database connection parameters
+            $host = "localhost";
+            $user = "root";
+            $pass = "";
+            $dbname = "my_database";
+
+            // Connect to the database
+            $conn = mysqli_connect($host, $user, $pass, $dbname);
+
+            // Check connection
+            if (!$conn) {
+                die("Connection failed: " . mysqli_connect_error());
+            }
+
+            // Query to retrieve all tables
+            $sql = "SHOW TABLES";
+            $result = mysqli_query($conn, $sql);
+
+            // Loop through the results and display each table name
+            while($row = mysqli_fetch_array($result)) {
+                echo "<li>" . $row[0] . "</li>";
+            }
+
+            // Close the database connection
+            mysqli_close($conn);
+        ?>
+    </ul>
+</body>
+</html>
+```
+
