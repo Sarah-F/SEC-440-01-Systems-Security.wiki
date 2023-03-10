@@ -572,7 +572,7 @@ mysqli_close($conn);
 </html>
 ```
 
-
+sudo yum install python-pip
 pip install Flask mysql-connector-python
 
 indexz.html
@@ -595,7 +595,7 @@ indexz.html
 ```
 
 
-app.py
+sudo nano app.py
 ```
 from flask import Flask, render_template
 import mysql.connector
