@@ -792,6 +792,7 @@ if (isset($_POST['submit'])) {
 
 <?php require "templates/footer.php"; ?>
 ```
-<img width="430" alt="Screen Shot 2023-03-10 at 12 03 08 AM" src="https://user-images.githubusercontent.com/60114072/224228004-dbc7cd9f-7452-433b-975c-a77e817f0e87.png">
+<img width="863" alt="Screen Shot 2023-03-10 at 12 38 40 AM" src="https://user-images.githubusercontent.com/60114072/224232693-0d6c00ce-05af-4115-808c-abf64418d78c.png">
+<img width="865" alt="Screen Shot 2023-03-10 at 12 39 46 AM" src="https://user-images.githubusercontent.com/60114072/224232827-e24f5c65-0278-402a-9900-1b40c12a2dea.png">
 
-# Demo Video 
+
