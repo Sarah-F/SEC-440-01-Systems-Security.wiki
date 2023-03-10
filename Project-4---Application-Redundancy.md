@@ -527,9 +527,9 @@ sudo nano init.sql
 ```
 * in init.sql, enter the following (filepath: /var/www/html/data/init.sql)
 ```
-CREATE DATABASE test;
+CREATE DATABASE test1;
 
-  use test;
+  use test1;
 
   CREATE TABLE users (
     id INT(11) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -570,7 +570,7 @@ sudo nano config.php
 $host       = "localhost";
 $username   = "root";
 $password   = "";
-$dbname     = "test";
+$dbname     = "test1";
 $dsn        = "mysql:host=$host;dbname=$dbname";
 $options    = array(
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
@@ -604,7 +604,8 @@ try {
   echo $sql . "<br>" . $error->getMessage();
 }
 ```
-<img width="487" alt="Screen Shot 2023-03-09 at 11 55 15 PM" src="https://user-images.githubusercontent.com/60114072/224226849-692847ae-bf22-44f3-b37f-0b14d1a0002e.png">
+<img width="546" alt="Screen Shot 2023-03-10 at 12 32 52 AM" src="https://user-images.githubusercontent.com/60114072/224231893-410b21ad-7eda-41b4-bde5-fb1cc5a87153.png">
+
 
 ##### Step 3: Adding a new user
 * Next run the following commands
