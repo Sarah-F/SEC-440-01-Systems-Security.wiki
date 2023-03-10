@@ -814,7 +814,7 @@ sudo nano config.php
 
 $host       = "localhost";
 $username   = "root";
-$password   = "Ch@mpl@1n!22";
+$password   = "";
 $dbname     = "test";
 $dsn        = "mysql:host=$host;dbname=$dbname";
 $options    = array(
