@@ -572,3 +572,63 @@ mysqli_close($conn);
 </html>
 ```
 
+
+pip install Flask mysql-connector-python
+
+indexz.html
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Tables</title>
+</head>
+<body>
+    <h1>Database Tables</h1>
+    <ul>
+        {% for table in tables %}
+        <li>{{ table }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+```
+
+
+app.py
+```
+from flask import Flask, render_template
+import mysql.connector
+
+app = Flask(name)
+
+@app.route("/")
+def index():
+    # Database connection parameters
+    host = "localhost"
+    user = "root"
+    password = ""
+    database = "my_database"
+
+    # Connect to the database
+    connection = mysql.connector.connect(
+        host=host,
+        user=user,
+        password=password,
+        database=database
+    )
+
+    # Query to retrieve all tables
+    cursor = connection.cursor()
+    cursor.execute("SHOW TABLES")
+    tables = [table[0] for table in cursor]
+
+    # Close the database connection
+    connection.close()
+
+    # Render the HTML template with the list of tables
+    return render_template("index.html", tables=tables)
+
+if name == "main":
+    app.run(debug=True)
+```
