@@ -632,3 +632,396 @@ def index():
 if name == "main":
     app.run(debug=True)
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+mkdir public
+cd public
+sudo nano index.php
+```
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Simple Database App</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <h1>Simple Database App</h1>
+
+    <ul>
+      <li>
+        <a href="create.php"><strong>Create</strong></a> - add a user
+      </li>
+      <li>
+        <a href="read.php"><strong>Read</strong></a> - find a user
+      </li>
+    </ul>
+  </body>
+</html>
+```
+
+mkdir templates
+cd templates
+sudo nano header.php
+```
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Simple Database App</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <h1>Simple Database App</h1>
+  </body>
+</html>
+```
+
+sudo nano footer.php
+```
+</body>
+</html>
+```
+
+cd ../
+(you should be in the public directory)
+
+
+```
+<?php include "templates/header.php"; ?>
+
+<ul>
+  <li>
+    <a href="create.php"><strong>Create</strong></a> - add a user
+  </li>
+  <li>
+    <a href="read.php"><strong>Read</strong></a> - find a user
+  </li>
+</ul>
+
+<?php include "templates/footer.php"; ?>
+```
+
+sudo nano create.php
+```
+<?php include "templates/header.php"; ?><h2>Add a user</h2>
+
+    <form method="post">
+    	<label for="firstname">First Name</label>
+    	<input type="text" name="firstname" id="firstname">
+    	<label for="lastname">Last Name</label>
+    	<input type="text" name="lastname" id="lastname">
+    	<label for="email">Email Address</label>
+    	<input type="text" name="email" id="email">
+    	<label for="age">Age</label>
+    	<input type="text" name="age" id="age">
+    	<label for="location">Location</label>
+    	<input type="text" name="location" id="location">
+    	<input type="submit" name="submit" value="Submit">
+    </form>
+
+    <a href="index.php">Back to home</a>
+
+    <?php include "templates/footer.php"; ?>
+```
+
+mkdir css
+cd css
+sudo nano style.css
+```
+label {
+  display: block;
+  margin: 5px 0;
+}
+```
+
+cd ../
+(you should be in the public directory)
+sudo nano read.php
+```
+<?php include "templates/header.php"; ?>
+
+    <h2>Find user based on location</h2>
+
+    <form method="post">
+    	<label for="location">Location</label>
+    	<input type="text" id="location" name="location">
+    	<input type="submit" name="submit" value="View Results">
+    </form>
+
+    <a href="index.php">Back to home</a>
+
+    <?php include "templates/footer.php"; ?>
+```
+
+
+### Step 2: Initializing the database
+cd ../../
+mkdir data
+cd data
+sudo nano init.sql
+```
+CREATE DATABASE test;
+
+  use test;
+
+  CREATE TABLE users (
+    id INT(11) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    firstname VARCHAR(30) NOT NULL,
+    lastname VARCHAR(30) NOT NULL,
+    email VARCHAR(50) NOT NULL,
+    age INT(3),
+    location VARCHAR(50),
+    date TIMESTAMP
+  );
+```
+
+cd ../
+sudo nano install.php
+```
+$connection = new PDO("mysql:host=$host", $username, $password, $options);
+```
+
+sudo nano config.php
+```
+<?php
+
+/**
+  * Configuration for database connection
+  *
+  */
+
+$host       = "localhost";
+$username   = "root";
+$password   = "Ch@mpl@1n!22";
+$dbname     = "test";
+$dsn        = "mysql:host=$host;dbname=$dbname";
+$options    = array(
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+              );
+```
+
+sudo nano install.php
+```
+<?php
+
+/**
+  * Open a connection via PDO to create a
+  * new database and table with structure.
+  *
+  */
+
+require "config.php";
+
+try {
+  $connection = new PDO("mysql:host=$host", $username, $password, $options);
+  $sql = file_get_contents("data/init.sql");
+  $connection->exec($sql);
+
+  echo "Database and table users created successfully.";
+} catch(PDOException $error) {
+  echo $sql . "<br>" . $error->getMessage();
+}
+```
+
+chrome
+
+localhost/install.php
+
+
+### Step 3: Adding a new user
+
+cd public
+sudo nano create.php
+```
+<?php
+
+/**
+  * Use an HTML form to create a new entry in the
+  * users table.
+  *
+  */
+
+
+if (isset($_POST['submit'])) {
+  require "../config.php";
+  require "../common.php";
+
+  try {
+    $connection = new PDO($dsn, $username, $password, $options);
+
+    $new_user = array(
+      "firstname" => $_POST['firstname'],
+      "lastname"  => $_POST['lastname'],
+      "email"     => $_POST['email'],
+      "age"       => $_POST['age'],
+      "location"  => $_POST['location']
+    );
+
+    $sql = sprintf(
+"INSERT INTO %s (%s) values (%s)",
+"users",
+implode(", ", array_keys($new_user)),
+":" . implode(", :", array_keys($new_user))
+    );
+
+    $statement = $connection->prepare($sql);
+    $statement->execute($new_user);
+  } catch(PDOException $error) {
+    echo $sql . "<br>" . $error->getMessage();
+  }
+
+}
+?>
+
+<?php require "templates/header.php"; ?>
+
+<?php if (isset($_POST['submit']) && $statement) { ?>
+  > <?php echo $_POST['firstname']; ?> successfully added.
+<?php } ?>
+
+<h2>Add a user</h2>
+
+<form method="post">
+  <label for="firstname">First Name</label>
+  <input type="text" name="firstname" id="firstname">
+  <label for="lastname">Last Name</label>
+  <input type="text" name="lastname" id="lastname">
+  <label for="email">Email Address</label>
+  <input type="text" name="email" id="email">
+  <label for="age">Age</label>
+  <input type="text" name="age" id="age">
+  <label for="location">Location</label>
+  <input type="text" name="location" id="location">
+  <input type="submit" name="submit" value="Submit">
+</form>
+
+<a href="index.php">Back to home</a>
+
+<?php require "templates/footer.php"; ?>
+
+```
+
+
+### Step 4: Viewing and filtering users
+
+cd ../
+sudo nano public/css/style.css
+```
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+td,
+th {
+  padding: 5px;
+  border-bottom: 1px solid #aaa;
+}
+```
+
+cd ../
+sudo nano public/read.php
+```
+<?php
+
+/**
+  * Function to query information based on
+  * a parameter: in this case, location.
+  *
+  */
+
+if (isset($_POST['submit'])) {
+  try {
+    require "../config.php";
+    require "../common.php";
+
+    $connection = new PDO($dsn, $username, $password, $options);
+
+    $sql = "SELECT *
+    FROM users
+    WHERE location = :location";
+
+    $location = $_POST['location'];
+
+    $statement = $connection->prepare($sql);
+    $statement->bindParam(':location', $location, PDO::PARAM_STR);
+    $statement->execute();
+
+    $result = $statement->fetchAll();
+  } catch(PDOException $error) {
+    echo $sql . "<br>" . $error->getMessage();
+  }
+}
+?>
+<?php require "templates/header.php"; ?>
+
+<?php
+if (isset($_POST['submit'])) {
+  if ($result && $statement->rowCount() > 0) { ?>
+    <h2>Results</h2>
+
+    <table>
+      <thead>
+<tr>
+  <th>#</th>
+  <th>First Name</th>
+  <th>Last Name</th>
+  <th>Email Address</th>
+  <th>Age</th>
+  <th>Location</th>
+  <th>Date</th>
+</tr>
+      </thead>
+      <tbody>
+  <?php foreach ($result as $row) { ?>
+      <tr>
+<td><?php echo escape($row["id"]); ?></td>
+<td><?php echo escape($row["firstname"]); ?></td>
+<td><?php echo escape($row["lastname"]); ?></td>
+<td><?php echo escape($row["email"]); ?></td>
+<td><?php echo escape($row["age"]); ?></td>
+<td><?php echo escape($row["location"]); ?></td>
+<td><?php echo escape($row["date"]); ?> </td>
+      </tr>
+    <?php } ?>
+      </tbody>
+  </table>
+  <?php } else { ?>
+    > No results found for <?php echo escape($_POST['location']); ?>.
+  <?php }
+} ?>
+
+<h2>Find user based on location</h2>
+
+<form method="post">
+  <label for="location">Location</label>
+  <input type="text" id="location" name="location">
+  <input type="submit" name="submit" value="View Results">
+</form>
+
+<a href="index.php">Back to home</a>
+
+<?php require "templates/footer.php"; ?>
+```
