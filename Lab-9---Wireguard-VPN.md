@@ -176,6 +176,11 @@ wg-quick up wg0
 wg-quick down wg0
 wg show
 ```
+* aws ubuntu
+![image](https://user-images.githubusercontent.com/60114072/226679247-2619fdde-2c40-434d-8229-bce3fd1cb9fb.png)
+
+* xubuntu-lan
+![image](https://user-images.githubusercontent.com/60114072/226679374-fc5893f0-2689-46d0-9ece-9858bf68d8ad.png)
 
 ### NOTE: If you stop working on the lab and come back to it later - your AWS Ubuntu server may have a new IP address.
 * Simply updating the peer address in wg0.conf on xubuntu-lan will work
@@ -187,7 +192,27 @@ wg show
 ```
 ssh champuser@10.0.101.2
 ```
+* DELIVERABLE 1:
+![image](https://user-images.githubusercontent.com/60114072/226679537-7698b07f-178a-4ec6-9458-e397f4b8cc6b.png)
 
 ## Step 3: Configure Apache on AWS-Ubuntu
+* Install and configure apache on AWS-Ubuntu and have it listen on port 8080
+  * Install service (called apache2)
+  * Once installed, create a new /var/www/html/index.html file. Can just be a text file that includes your name and SEC-440 Wireguard Lab. Make sure file is readable by everyone
+  * Update apache config to listen on port 8080 instead of 80 (tip /etc/apache2/ports.conf)
+  * Start the apache2 service and make sure you can access the page locally (e.g. with curl)
+* On aws ubuntu
+```
+apt-get install apache2
+cd /var/www/html/
+mv index.html index.txt
+nano index.html
+~Add the following text
+Sarah SEC-440 Wireguard
+~save and exit
+chmod 644 index.html
+ls -l
+```
 
-
+  * Update apache config to listen on port 8080 instead of 80 (tip /etc/apache2/ports.conf)
+  * Start the apache2 service and make sure you can access the page locally (e.g. with curl)
