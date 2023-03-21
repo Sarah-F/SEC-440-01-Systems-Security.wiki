@@ -1,0 +1,86 @@
+# Lab 9 - Wireguard VPN
+
+##  Overview:
+* For this first lab,  plan to research Wireguard VPN and install it on peer systems. The goal is to secure and hide both ssh and http session traffic between between EC2 and a LAN host.
+* The reference architecture shown below will illustrate both a traditional connection between hosts as well as one through the Wireguard VPN.
+* This lab will illustrate how wireguard can be used to secure traffic across an untrusted network. 
+![image](https://user-images.githubusercontent.com/60114072/226641573-8d3d8a9a-6ca6-4950-9f2b-e153f004c60e.png)
+
+## Objectives 
+* The AWS system will be able to: 
+  * access it's wireguard peer (xubuntu-lan) behind a nat network via ssh and icmp 
+  * access your LAN web server (or pool) via http 
+* The LAN system xubuntu-lan can access HTTP on port 8080 on the AWS ubuntu peer through the Wireguard tunnel 
+
+## Build Procedures
+
+## Step 1: AWS Ubuntu Peer 
+### Launch an Ubuntu 22.04 Free-Tier Instance
+* Open the Learner Lab Amazon EC2 console from your AWS Educate Learner Lab Canvas Course - and go to Services - EC2
+* From the console dashboard, choose Launch Instance.
+  * Name your instance
+
+![image](https://user-images.githubusercontent.com/60114072/226644607-9860db32-273d-40d9-a63d-dfb177659941.png)
+
+  * Then Choose an Amazon Machine Image (AMI), select ubuntu free tier eligible
+
+![image](https://user-images.githubusercontent.com/60114072/226644991-64e36258-e24f-446b-a194-fd9acf8cfd0a.png)
+
+  * On the Choose an Instance Type page, select the t2.micro instance type
+
+![image](https://user-images.githubusercontent.com/60114072/226645473-bc00681f-1c05-4ca9-9f2a-76310ffc6cba.png)
+
+  * Select a key pair
+
+![image](https://user-images.githubusercontent.com/60114072/226645594-49124b40-a9ab-49b4-b6bc-0e6e52383e88.png)
+
+  * Network Settings: Go with default
+
+![image](https://user-images.githubusercontent.com/60114072/226646758-b94d7904-5502-435b-806c-d49a74122b2e.png)
+
+  * Choose Review and Launch the instance.
+
+![image](https://user-images.githubusercontent.com/60114072/226646838-c9435733-dc9e-4933-bf30-15e9cd38a773.png)
+![image](https://user-images.githubusercontent.com/60114072/226647625-0b5157ae-3eaa-4fe8-8005-db92a45811c4.png)
+
+  * Parameters:
+    * security group: launch-wizard-1 
+    * vpc: vpc-04c183c56129a43a2  
+    * subnet: subnet-0691b54d65bd81d30  
+    * ipv4 DNS: ec2-54-236-16-89.compute-1.amazonaws.com 
+ 
+* Connect to AWS ubuntu using keys from xubuntu-lan
+  * Go to xubuntu-lan, log into google drive and download keypair, move it to desktop
+    * In xubuntu-lan, modify the permissions of the keypair file, then ssh into your AWS ubuntu instance using the ipv4 DNS address
+```
+chmod 400 Desktop/SEC480KeyPair.pem 
+ssh -i Desktop/SEC480KeyPair.pem ubuntu@ec2-54-236-16-89.compute-1.amazonaws.com  
+```
+![image](https://user-images.githubusercontent.com/60114072/226653526-1a158010-ee4c-40e4-a5df-b30ab4bd3b87.png)
+
+## Step 2: Wireguard VPN Installation and Configuration
+### Install wireguard on both aws ubuntu-peer and xubuntu-lan 
+  * On both aws ubuntu and xubuntu-lan, run the following commands
+```
+sudo apt-get update 
+sudo apt-get install wireguard 
+```
+
+### Create Key Pairs
+* https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04
+* Create a wireguard keypair on both aws ubuntu-peer and xubuntu-lan 
+* Tips:
+  * Use sudo -i to do as route
+  * Create them in the /etc/wireguard folder
+  * Use the wg genkey and wg pubkey commands
+
+* On aws ubuntu peer and xubuntu-lan
+```
+sudo -i
+cd /etc
+cd wireguard
+wg genkey | sudo tee /etc/wireguard/private.key
+sudo chmod go= /etc/wireguard/private.key
+sudo cat /etc/wireguard/private.key | wg pubkey | sudo tee /etc/wireguard/public.key
+```
+* After creating the public keys, in the wg0 conf file paste in aws paste the xubuntu-lan public key and vice versa, look at images in lab
