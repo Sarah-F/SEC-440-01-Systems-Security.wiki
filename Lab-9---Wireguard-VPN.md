@@ -83,4 +83,20 @@ wg genkey | sudo tee /etc/wireguard/private.key
 sudo chmod go= /etc/wireguard/private.key
 sudo cat /etc/wireguard/private.key | wg pubkey | sudo tee /etc/wireguard/public.key
 ```
-* After creating the public keys, in the wg0 conf file paste in aws paste the xubuntu-lan public key and vice versa, look at images in lab
+
+### Wireguard Configuration 
+* https://manpages.ubuntu.com/manpages/focal/man8/wg.8.html
+* https://www.wireguard.com/quickstart/
+* On AWS ubuntu
+```
+ip link add dev wg0 type wireguard
+ip address add dev wg0 10.0.101.1/24
+wg set wg0 private-key /etc/wireguard/private.key
+wg set wg0 listen-port 51900
+ip link set up dev wg0 listen-port 51900
+```
+
+
+
+
+* After creating the public keys, in the wg0.conf file you will paste in aws the xubuntu-lan public key and vice versa, look at images in lab
