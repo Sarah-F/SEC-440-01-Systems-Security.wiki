@@ -168,3 +168,26 @@ Address = 10.0.101.2
 ~ Add the following line below endpoint
 PersistentKeepAlive = 25
 ```
+
+### Starting/stopping wireguard and showing status
+* on aws ubuntu and xubuntu-lan
+```
+wg-quick up wg0
+wg-quick down wg0
+wg show
+```
+
+### NOTE: If you stop working on the lab and come back to it later - your AWS Ubuntu server may have a new IP address.
+* Simply updating the peer address in wg0.conf on xubuntu-lan will work
+* “wg-quick up wg0”  on both systems will re-establish the tunnel
+
+### Connectivity Test #1 
+#### SSH from AWS-Ubuntu to xubuntu-lan 
+* On aws ubuntu
+```
+ssh champuser@10.0.101.2
+```
+
+## Step 3: Configure Apache on AWS-Ubuntu
+
+
