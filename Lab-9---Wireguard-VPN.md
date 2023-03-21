@@ -147,9 +147,24 @@ wg
 ![image](https://user-images.githubusercontent.com/60114072/226672232-7e8a128c-7352-490d-9614-78f14e46fa50.png)
 
 ### Save Configurations on aws and xubuntu-lan 
-* On xubuntu-lan and aws ubuntu
+* On aws ubuntu and xubuntu-lan
 ```
 wg showconf wg0 | tee /etc/wireguard/wg0.conf
 ```
 * This will take the current wireguard config for wg0 and save it as a config file
-
+* NOTE Address is not saved using showconf. Edit both wg0.conf to add Address such that wg0.conf looks like this 
+* To add the address to the wg0.conf file, do the following
+* On aws ubuntu 
+```
+sudo nano wg0.conf
+~ Add the following line below private key
+Address = 10.0.101.1
+```
+* On xubuntu-lan 
+```
+sudo nano wg0.conf
+~ Add the following line below private key
+Address = 10.0.101.2
+~ Add the following line below endpoint
+PersistentKeepAlive = 25
+```
