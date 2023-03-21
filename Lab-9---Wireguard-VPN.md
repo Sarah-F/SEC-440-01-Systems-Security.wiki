@@ -93,10 +93,32 @@ ip link add dev wg0 type wireguard
 ip address add dev wg0 10.0.101.1/24
 wg set wg0 private-key /etc/wireguard/private.key
 wg set wg0 listen-port 51900
-ip link set up dev wg0 listen-port 51900
+ip link set wg0 up
+wg
+ip a
+```
+* On xubuntu-lan
+```
+ip link add dev wg0 type wireguard
+ip address add dev wg0 10.0.101.2/24
+wg set wg0 private-key /etc/wireguard/private.key
+wg set wg0 listen-port 51900
+ip link set wg0 up
+wg
+ip a
 ```
 
+### Configure xubuntu-lan as a peer on aws-ubuntu-peer 
+* Add xubuntu-lan's public key to aws
+* on aws paste the key in. 
+```
+wg set wg0 peer [key] allowed-ips 10.0.101.2/32 endpoint 10.0.5.6:51900 
+```
 
+### Configure aws-ubuntu-peer as a peer on xubuntu-lan 
+* Add aws ubuntu's public key to xubuntu-lan
+* on xubuntu-lan paste the key in. 
+```
+wg set wg0 peer [key] allowed-ips 10.0.101.1/32 endpoint ec2-54-236-16-89.compute-1.amazonaws.com 
+```
 
-
-* After creating the public keys, in the wg0.conf file you will paste in aws the xubuntu-lan public key and vice versa, look at images in lab
