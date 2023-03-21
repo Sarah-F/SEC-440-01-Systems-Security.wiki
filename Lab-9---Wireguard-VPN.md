@@ -97,6 +97,9 @@ ip link set wg0 up
 wg
 ip a
 ```
+
+![image](https://user-images.githubusercontent.com/60114072/226668971-a17e5c29-60e3-4f26-bde9-07f5807ec170.png)
+
 * On xubuntu-lan
 ```
 ip link add dev wg0 type wireguard
@@ -108,17 +111,45 @@ wg
 ip a
 ```
 
+![image](https://user-images.githubusercontent.com/60114072/226668891-c9f02f10-5459-4a58-92a6-94cc19620209.png)
+
 ### Configure xubuntu-lan as a peer on aws-ubuntu-peer 
 * Add xubuntu-lan's public key to aws
 * on aws paste the key in. 
 ```
-wg set wg0 peer [key] allowed-ips 10.0.101.2/32 endpoint 10.0.5.6:51900 
+wg set wg0 peer [key] allowed-ips 10.0.101.2/32 endpoint 10.0.5.6:51900
+wg
 ```
+
+![image](https://user-images.githubusercontent.com/60114072/226670012-37230818-d666-4468-9be0-642ffefb65a4.png)
 
 ### Configure aws-ubuntu-peer as a peer on xubuntu-lan 
 * Add aws ubuntu's public key to xubuntu-lan
 * on xubuntu-lan paste the key in. 
 ```
-wg set wg0 peer [key] allowed-ips 10.0.101.1/32 endpoint ec2-54-236-16-89.compute-1.amazonaws.com 
+wg set wg0 peer [key] allowed-ips 10.0.101.1/32 endpoint ec2-54-236-16-89.compute-1.amazonaws.com:51900
+wg
 ```
+
+![image](https://user-images.githubusercontent.com/60114072/226670158-99f18d17-b664-4c87-8197-dc03fa117d2a.png)
+
+### Inbound Rules on AWS 
+* Edit the security group you assigned to your ubuntu instance
+  * Add Custom Inbound UDP rule to allow port 51900
+  * Add ICMP Inbound Rule to allow (if it doesn’t exist already)
+
+* Go back to your AWS server, go to security group
+  * In the navigation pane, choose Security Groups.
+  * Select launch-wizard1
+  * Select Actions, Select Edit Inbound Rules
+    * Select Add rule, add the following 2 rules
+
+![image](https://user-images.githubusercontent.com/60114072/226672232-7e8a128c-7352-490d-9614-78f14e46fa50.png)
+
+### Save Configurations on aws and xubuntu-lan 
+* On xubuntu-lan and aws ubuntu
+```
+wg showconf wg0 | tee /etc/wireguard/wg0.conf
+```
+* This will take the current wireguard config for wg0 and save it as a config file
 
