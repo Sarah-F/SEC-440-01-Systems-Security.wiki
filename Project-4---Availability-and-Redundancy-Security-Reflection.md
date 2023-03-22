@@ -3,6 +3,9 @@
 1a. When editing the haproxy.cfg file, the first block of text gets collapsed, all the tabs and new lines get deleted. If you are having issues running the ```mysql -h 0.0.0.0 -u haproxy_check -e "SHOW DATABASES"``` that may be the reason
 
 1b. Ensure that your /etc/haproxy/haproxy.cfg file has the proper indentation, and if not fix it
+* This is what the spacing/indentation should look link
+<img width="949" alt="Screen Shot 2023-03-21 at 8 20 05 PM" src="https://user-images.githubusercontent.com/60114072/226770503-015967bb-3d7c-4be7-950c-5c8bc99ca248.png">
+
 
 2a. After creating the clusters, I had issues running the ```mysql -h 0.0.0.0 -u haproxy_check -e "SHOW DATABASES"``` command as the bind-address was set to 127.0.0.1
 
