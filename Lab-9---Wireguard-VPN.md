@@ -214,5 +214,82 @@ chmod 644 index.html
 ls -l
 ```
 
-  * Update apache config to listen on port 8080 instead of 80 (tip /etc/apache2/ports.conf)
-  * Start the apache2 service and make sure you can access the page locally (e.g. with curl)
+### SIDE QUEST
+* AT THIS POINT I LOGGED OFF, THE AWS IP CHANGED
+* In xubuntu-lan, in the aws ssh terminal, re-ssh into aws ubuntu using the new ip address
+```
+ssh -i Desktop/SEC480KeyPair.pem ubuntu@ec2-54-236-44-52.compute-1.amazonaws.com
+```
+* You will also need to update the peer address in wg0.conf on xubuntu-lan
+* On xubuntu-lan terminal
+* On xubuntu-lan 
+```
+sudo nano wg0.conf
+~ Change the following line: Endpoint = 54.236.16.89:51900 to Endpoint = 54.236.44-52:51900
+```
+
+* on aws ubuntu and xubuntu-lan, do a ```wg-quick up wg0```  on both systems to re-establish the tunnel
+```
+wg-quick up wg0
+wg-quick down wg0
+wg show
+```
+
+### Back to Step 3: Configure Apache on AWS-Ubuntu
+* Update apache config to listen on port 8080 instead of 80 (tip /etc/apache2/ports.conf)
+* Start the apache2 service and make sure you can access the page locally (e.g. with curl)
+* On aws-ubuntu
+```
+cd /etc/apache2
+sudo nano ports.conf
+~ change Listen 80 to Listen 8080
+```
+<img width="547" alt="Screen Shot 2023-03-23 at 10 47 35 PM" src="https://user-images.githubusercontent.com/60114072/227411475-9d5c1f9b-805e-49dd-94cc-2234432a0547.png">
+
+* Save and exit
+* Still in aws ubuntu terminal
+```
+sudo systemctl restart apache2
+sudo systemctl status apache2
+
+```
+
+* In xubuntu-lan terminal, run the following command
+```
+curl http://10.0.101.1:8080
+```
+* DELIVERABLE 2
+<img width="417" alt="Screen Shot 2023-03-23 at 10 50 16 PM" src="https://user-images.githubusercontent.com/60114072/227411819-5d40167b-b0f7-4655-9375-fbb3ab32fd16.png">
+
+### Step 4: AWS-Ubuntu to web via xubuntu-lan forwarding 
+* Configuration tips 
+  * on aws, edit wg0.conf to include another (don’t remove the 10.0.101.2/32)  allowed IP network (either 10.0.6.0/24  or 10.0.5.0/24 - depending on where the SEC-440 net web server is located)
+  * on xubuntu-lan and aws-ubuntu you need to  create “post up” and “post  down” rules in your wg0.conf
+    * These are iptables rules that allow the server to forward packets with Postrouting NAT (basically NAT’ing for the internal network.  
+
+* On aws-ubuntu terminal
+```
+sudo -i
+cd /etc/wireguard
+sudo nano wg0.conf
+~ Edit Allowed IPs line, add ", 10.0.5.0/24" to the end
+```
+* Save and exit
+<img width="289" alt="Screen Shot 2023-03-23 at 11 00 36 PM" src="https://user-images.githubusercontent.com/60114072/227413299-cd90f106-80aa-4639-8e2d-68d64279ed3c.png">
+
+
+
+
+
+
+Something like the following should go into the wg0.conf file in the Interface section - but make sure that the correct interface is named as the postrouting outbound interface (-o in the POSTROUTING command)
+
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens162 -j MASQUERADE 
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens162 -j MASQUERADE 
+  
+turn on forwarding on both xubuntu-wan and aws-ubuntu
+sysctl -w net.ipv4.ip_forward=1 
+sysctl -p
+Connectivity Test #3 
+From AWS-Ubuntu - curl to a web server inside the SEC-440 network
+Submit Screenshot
