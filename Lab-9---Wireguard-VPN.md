@@ -277,19 +277,27 @@ sudo nano wg0.conf
 * Save and exit
 <img width="289" alt="Screen Shot 2023-03-23 at 11 00 36 PM" src="https://user-images.githubusercontent.com/60114072/227413299-cd90f106-80aa-4639-8e2d-68d64279ed3c.png">
 
+* Go back into the wg0.conf file on aws, and in the interfaces section add ```sudo nano wg0.conf```
+```
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE 
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE 
+```
 
+* On xubuntu-lan ```sudo nano wg0.conf```
+```
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE 
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE 
+```
 
-
-
-
-Something like the following should go into the wg0.conf file in the Interface section - but make sure that the correct interface is named as the postrouting outbound interface (-o in the POSTROUTING command)
-
-PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens162 -j MASQUERADE 
-PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens162 -j MASQUERADE 
-  
-turn on forwarding on both xubuntu-wan and aws-ubuntu
+* Next, turn on forwarding on both xubuntu-wan and aws-ubuntu
+```
 sysctl -w net.ipv4.ip_forward=1 
 sysctl -p
-Connectivity Test #3 
-From AWS-Ubuntu - curl to a web server inside the SEC-440 network
-Submit Screenshot
+```
+
+### Connectivity Test #3 
+* From AWS-Ubuntu - curl to a web server inside the SEC-440 network
+```
+curl http://10.0.5.100
+```
+* DELIVERABLE 3
