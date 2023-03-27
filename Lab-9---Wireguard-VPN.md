@@ -295,6 +295,18 @@ sysctl -w net.ipv4.ip_forward=1
 sysctl -p
 ```
 
+* on aws ubuntu and xubuntu-lan
+```
+wg-quick up wg0
+wg-quick down wg0
+wg show
+```
+* aws ubuntu
+<img width="455" alt="Screen Shot 2023-03-27 at 2 27 35 PM" src="https://user-images.githubusercontent.com/60114072/228033138-765364e8-5f73-48f5-a26a-e07d04c03606.png">
+
+* xubuntu-lan
+<img width="444" alt="Screen Shot 2023-03-27 at 2 28 07 PM" src="https://user-images.githubusercontent.com/60114072/228033302-61053874-9f2d-4d3e-a463-d9ff05791fa6.png">
+
 ### Connectivity Test #3 
 * From AWS-Ubuntu - curl to a web server inside the SEC-440 network
 ```
