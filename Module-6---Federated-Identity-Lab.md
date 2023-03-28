@@ -116,6 +116,10 @@ python3 webapp.py
 
 * Open firefox, and open tools, web developer tools redo, select network, select the settings wheel and select persist logs, then go back to terminal and rerun the ```python3 webapp.py``` command, open the ```https://127.0.0.1:5000``` link
 
+
+* This is what happens when you first log in
+![image](https://user-images.githubusercontent.com/60114072/228310370-5404a14a-4064-40ff-846e-97ea42323a1f.png)
+
 ### Analysis (DO DELIVERABLE 2 FIRST)
 * Deliverable 1.  Find the initial communication with your application running on https://127.0.0.1:5000/.  Note the redirect to github.com.  Provide a screenshot similar to the one below that shows the first communication with github.
 ![image](https://user-images.githubusercontent.com/60114072/228304220-e2869be5-4380-4572-a33d-eeb9c0dd2ba3.png)
@@ -135,3 +139,6 @@ python3 webapp.py
 
 * Click on the authorize message found earlier and look at the headers
 ![image](https://user-images.githubusercontent.com/60114072/228306470-40f9670b-0523-4b62-8f6c-dabac41de6ee.png)
+
+* Deliverable 5.  Find the successful GET to the github profile and display a preview that shows your github name
+![image](https://user-images.githubusercontent.com/60114072/228310566-6a878c87-5188-4354-9f56-4a207796a319.png)
