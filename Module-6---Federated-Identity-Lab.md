@@ -17,22 +17,34 @@
   * You will need to specify the Home Page and Callback URL of your application similar to the screenshot below
 ![image](https://user-images.githubusercontent.com/60114072/228277760-a3bda25e-9204-4f22-8485-ab93b1ed6856.png)
 
+* After you create the OAuth app, select create a client secret
+
 ## Step 2: Get your Test environment up and running.  
 * Create a Flask web app to run under python3's “venv” module
 * The web app source [code](https://requests-oauthlib.readthedocs.io/en/latest/examples/real_world_example.html#real-example) works, but you are going to need to adjust it so that sensitive data is not mixed with your source code and that the application runs over tls (self signed is just fine).  See the demo for specific guidance.
 
 * 1.Install necessary packages:
+* In the terminal in codespaces and enter the following commands
 ```
-apt install python3-pip build-essential libffi-dev python3-dev python3-setuptools libssl-dev
-apt install python3.10-venv
+sudo apt install python3-pip build-essential libffi-dev python3-dev python3-setuptools libssl-dev
+sudo apt install python3.10-venv
 ```
   * Use pip to install python package virtualenv
 ```
-pip3 install virtualenvwrapper
+sudo pip3 install virtualenvwrapper
 ```
 * 2. Customize the Flask app
   * Mkdir oauthlab and cd to that directory
-  * Create a creds.json file
+    * In terminal enter the following commands
+```
+mkdir oauthlab
+cd oauthlab
+```
+* in the explorer, an oauthlab folder will be created, drag that to your sec440 folder
+
+  * Create a creds.json file and copy the code below inside
+    * create the creds file in the oauthlab folder
+![image](https://user-images.githubusercontent.com/60114072/228284264-5f18bee8-23ca-40a0-85e1-7e73746cc25b.png)
 ```
 {
     "client_id":"potato",
@@ -43,7 +55,8 @@ pip3 install virtualenvwrapper
 ```
     * Replace potato with the client id from the oauth Test app
     * Replace carrot with the client secret generated from the oauth Test app
-  * Create your webapp.py file
+
+  * Create your webapp.py file, create the creds file in the oauthlab folder
     * Copy [Flask Web App Code](https://requests-oauthlib.readthedocs.io/en/latest/examples/real_world_example.html#real-example) to a file called webapp.py
     * Some customizations:
       * Have it “import json”
@@ -56,6 +69,7 @@ creds = json.loads(jsoncontent)
       * Change variables to use values from json file. E.g:
 ```
 client_id = creds['client_id']
+client_secret = creds['client_secret"]
 ```
       * Change last block to use SSL
 ```
@@ -69,6 +83,7 @@ if __name__ == "__main__":
 ```
 
 * 3. Create and use virtual environment
+* Enter the following commands into the terminal
 ```
 python3 -m venv venv
 source venv/bin/activate
