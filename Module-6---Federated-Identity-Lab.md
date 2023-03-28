@@ -24,14 +24,14 @@
 * The web app source [code](https://requests-oauthlib.readthedocs.io/en/latest/examples/real_world_example.html#real-example) works, but you are going to need to adjust it so that sensitive data is not mixed with your source code and that the application runs over tls (self signed is just fine).  See the demo for specific guidance.
 
 * 1.Install necessary packages:
-* In the terminal in codespaces and enter the following commands
+* Open xubuntu-lan, open a new terminal page and enter the following commands
 ```
 sudo apt install python3-pip build-essential libffi-dev python3-dev python3-setuptools libssl-dev
 sudo apt install python3.10-venv
 ```
   * Use pip to install python package virtualenv
 ```
-sudo pip3 install virtualenvwrapper
+pip3 install virtualenvwrapper
 ```
 * 2. Customize the Flask app
   * Mkdir oauthlab and cd to that directory
@@ -40,11 +40,12 @@ sudo pip3 install virtualenvwrapper
 mkdir oauthlab
 cd oauthlab
 ```
-* in the explorer, an oauthlab folder will be created, drag that to your sec440 folder
-
   * Create a creds.json file and copy the code below inside
-    * create the creds file in the oauthlab folder
-![image](https://user-images.githubusercontent.com/60114072/228284264-5f18bee8-23ca-40a0-85e1-7e73746cc25b.png)
+    * In terminal enter the following commands
+```
+sudo nano creds.json
+```
+* Enter the follow code in the creds.json file
 ```
 {
     "client_id":"potato",
@@ -56,7 +57,10 @@ cd oauthlab
     * Replace potato with the client id from the oauth Test app
     * Replace carrot with the client secret generated from the oauth Test app
 
-  * Create your webapp.py file, create the creds file in the oauthlab folder
+  * Create your webapp.py file
+```
+sudo nano webapp.py
+```
     * Copy [Flask Web App Code](https://requests-oauthlib.readthedocs.io/en/latest/examples/real_world_example.html#real-example) to a file called webapp.py
     * Some customizations:
       * Have it “import json”
@@ -104,3 +108,30 @@ python3 webapp.py
 ```
   * Open local Firefox and browse to https://127.0.0.1:5000/
     * Should see the JSON content of the users github profile!
+![image](https://user-images.githubusercontent.com/60114072/228295161-ab4ee777-45a3-413e-a17d-7dd0c70d43b2.png)
+
+
+## Step 3: Monitor the OAuth Process
+* Using Firefox and the Web Developer/Network Tool, capture all the client requests to your application and Oauth Provider.  Refer to this for the Analysis deliverables below.
+
+* Open firefox, and open tools, web developer tools redo, select network, select the settings wheel and select persist logs, then go back to terminal and rerun the ```python3 webapp.py``` command, open the ```https://127.0.0.1:5000``` link
+
+### Analysis (DO DELIVERABLE 2 FIRST)
+* Deliverable 1.  Find the initial communication with your application running on https://127.0.0.1:5000/.  Note the redirect to github.com.  Provide a screenshot similar to the one below that shows the first communication with github.
+![image](https://user-images.githubusercontent.com/60114072/228304220-e2869be5-4380-4572-a33d-eeb9c0dd2ba3.png)
+
+* Deliverable 2.  Provide a screenshot showing a preview of the response from the first successful request (Code 200) to github similar to the one below.
+![image](https://user-images.githubusercontent.com/60114072/228303981-7187df4a-3f29-4c76-9b73-0a9c6a9f6b44.png)
+
+* Deliverable 3.  Find the following Post Request and examine the Request parameters.  What did you find? (No screenshots please)
+* Log in and find the post request below
+![image](https://user-images.githubusercontent.com/60114072/228305174-f02e1125-b72b-4337-a712-65f65150dadc.png) 
+
+* Look at the request and document your findings.
+
+* Deliverable 4.  Hunt down the response to:
+[https://github.com/login/oauth/authorize?client_id=YOURCLIENTID&response_type=code&state=YOURSTAT](https://github.com/login/oauth/authorize?client_id=b25afc5e15409aa4c446&response_type=code&state=CzKIUeOT9isuRVOxUSOHvnbCBqVVKA)E.  Take a screenshot of the authorization code similar to the one below
+![image](https://user-images.githubusercontent.com/60114072/228306553-dd8b53a6-ea84-4368-a7eb-0bc3a7da6ea1.png)
+
+* Click on the authorize message found earlier and look at the headers
+![image](https://user-images.githubusercontent.com/60114072/228306470-40f9670b-0523-4b62-8f6c-dabac41de6ee.png)
