@@ -146,14 +146,43 @@ python3 webapp.py
 * Deliverable 6.  Upload your application to git, make sure your credentials are not uploaded.  Provide a screenshot that shows your src directory and a listing of your .gitignore file similar to the one below 
   * To do this enter the following commands in an xubuntu-lan terminal
 ```
-touch .gitignore
-sudo nano .gitignore
+pip3 freeze > requirements.txt
+```
+  * Upload your webapp.py and requirements file to github
+![image](https://user-images.githubusercontent.com/60114072/229843275-1fb2a932-8c13-4c1d-a34a-4d68d48f8430.png)
+
+## Step 4: Create OAuth “Prod App” for AWS EC2 Instance
+### Create a new Ubuntu 22.04 LTS instance on AWS using the AWS Academy Learner Lab.  Create or edit the associated EC2 Security group such that tcp/5000 is allowed through
+![image](https://user-images.githubusercontent.com/60114072/229830787-a1f17503-d9ff-4945-a9d0-3dd2e1dd26b8.png)
+![image](https://user-images.githubusercontent.com/60114072/229831591-ffc68309-fb34-430a-ae65-8ccae00b7a79.png)
+
+### Repeat Step 1 to create a new Github OAuth App called Prod to use on your EC2 server. Make note of the new Client ID and Secret
+#### OAuth Settings in Github
+* Under Settings->Developer Settings,-> OAuth Application, click register a new applicatiobn, create an OAUTH application in Github which will generate
+  * A client ID (this is public)
+  * A client Secret (guard this like a private key)
+  * You will need to specify the Home Page and Callback URL of your application similar to the screenshot below
+![image](https://user-images.githubusercontent.com/60114072/229837557-47e11b11-c510-4c30-9005-805edd112098.png)
+* After you create the Prod app, select create a client secret
+
+## Step 5: Port and Configure your Webapp to EC2
+* To connect to your instance, click on your instance id, click connect, and click connect again
+![image](https://user-images.githubusercontent.com/60114072/229842200-fbc9656b-5759-45e8-b1bf-9038cf7fb397.png)
+
+* You should land here
+![image](https://user-images.githubusercontent.com/60114072/229842276-014aa220-20a8-40bb-9f34-d0ff09d8c785.png)
+
+* To port the webapp do a wget from the webapp.py file you created
+```
+wget https://raw.githubusercontent.com/Sarah-F/SEC-440-01-Systems-Security/main/oauthlab/webapp.py
+```
+![image](https://user-images.githubusercontent.com/60114072/229842476-867be974-ff8a-4168-a859-67d8f3eb0e35.png)
+
+* Wget the reuirements.txt file and execute the following commands
+```
+wget https://raw.githubusercontent.com/Sarah-F/SEC-440-01-Systems-Security/main/oauthlab/requirements.txt
+pip install -r requirements.txt
+~you will need to do a sudo apt-get update and a sudo apt install python3-pip
 ```
 
-
-
-
-
-
-    * To create requirements.txt
-![image](https://user-images.githubusercontent.com/60114072/229824479-1a9fec90-6eb3-49d5-9d38-9a7ac783959e.png)
+* Create a new creds file
