@@ -118,29 +118,39 @@ python3 webapp.py
 
 
 * This is what happens when you first log in
+
 ![image](https://user-images.githubusercontent.com/60114072/228310370-5404a14a-4064-40ff-846e-97ea42323a1f.png)
 
 ### Analysis (DO DELIVERABLE 2 FIRST)
 * Deliverable 1.  Find the initial communication with your application running on https://127.0.0.1:5000/.  Note the redirect to github.com.  Provide a screenshot similar to the one below that shows the first communication with github.
+
 ![image](https://user-images.githubusercontent.com/60114072/228304220-e2869be5-4380-4572-a33d-eeb9c0dd2ba3.png)
 
 * Deliverable 2.  Provide a screenshot showing a preview of the response from the first successful request (Code 200) to github similar to the one below.
+
 ![image](https://user-images.githubusercontent.com/60114072/228303981-7187df4a-3f29-4c76-9b73-0a9c6a9f6b44.png)
 
-* Deliverable 3.  Find the following Post Request and examine the Request parameters.  What did you find? (No screenshots please)
+* Deliverable 3. Find the following Post Request and examine the Request parameters.  What did you find? (No screenshots please)
+  * I found my plaintext password, this is super bad.
+
 * Log in and find the post request below
+
 ![image](https://user-images.githubusercontent.com/60114072/228305174-f02e1125-b72b-4337-a712-65f65150dadc.png) 
 
 * Look at the request and document your findings.
 
 * Deliverable 4.  Hunt down the response to:
+
 [https://github.com/login/oauth/authorize?client_id=YOURCLIENTID&response_type=code&state=YOURSTAT](https://github.com/login/oauth/authorize?client_id=b25afc5e15409aa4c446&response_type=code&state=CzKIUeOT9isuRVOxUSOHvnbCBqVVKA)E.  Take a screenshot of the authorization code similar to the one below
+
 ![image](https://user-images.githubusercontent.com/60114072/228306553-dd8b53a6-ea84-4368-a7eb-0bc3a7da6ea1.png)
 
 * Click on the authorize message found earlier and look at the headers
+
 ![image](https://user-images.githubusercontent.com/60114072/228306470-40f9670b-0523-4b62-8f6c-dabac41de6ee.png)
 
 * Deliverable 5.  Find the successful GET to the github profile and display a preview that shows your github name
+
 ![image](https://user-images.githubusercontent.com/60114072/228310566-6a878c87-5188-4354-9f56-4a207796a319.png)
 
 * Deliverable 6.  Upload your application to git, make sure your credentials are not uploaded.  Provide a screenshot that shows your src directory and a listing of your .gitignore file similar to the one below 
