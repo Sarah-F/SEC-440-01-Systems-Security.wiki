@@ -100,7 +100,7 @@ pip3 install wheel
 ```
 pip3 install Flask
 pip3 install pyOpenSSL
-pip3 install requests_oathlib
+pip3 install requests_oauthlib
 ```
   * Run the app:
 ```
@@ -162,7 +162,8 @@ pip3 freeze > requirements.txt
   * A client ID (this is public)
   * A client Secret (guard this like a private key)
   * You will need to specify the Home Page and Callback URL of your application similar to the screenshot below
-![image](https://user-images.githubusercontent.com/60114072/229837557-47e11b11-c510-4c30-9005-805edd112098.png)
+![image](https://user-images.githubusercontent.com/60114072/229851012-388031e1-0020-461d-97c4-ae231d12f1fe.png)
+
 * After you create the Prod app, select create a client secret
 
 ## Step 5: Port and Configure your Webapp to EC2
@@ -178,6 +179,9 @@ wget https://raw.githubusercontent.com/Sarah-F/SEC-440-01-Systems-Security/main/
 ```
 ![image](https://user-images.githubusercontent.com/60114072/229842476-867be974-ff8a-4168-a859-67d8f3eb0e35.png)
 
+* Edit the webapp.py file, change the last line to match the image below, add ```host='0.0.0.0', port=500, ``` in between the parenthesis before ssl_context
+![image](https://user-images.githubusercontent.com/60114072/229848225-2a1ae1b1-7fbb-488a-a2b9-e149cc12cddf.png)
+
 * Wget the reuirements.txt file and execute the following commands
 ```
 wget https://raw.githubusercontent.com/Sarah-F/SEC-440-01-Systems-Security/main/oauthlab/requirements.txt
@@ -185,4 +189,23 @@ pip install -r requirements.txt
 ~you will need to do a sudo apt-get update and a sudo apt install python3-pip
 ```
 
-* Create a new creds file
+* Create a new creds file, make it the same as last time using your new client id and client secret
+
+* Rerun the following commands
+* Create and use virtual environment
+  * Enter the following commands into the terminal
+```
+pip3 install Flask
+pip3 install requests_oauthlib
+python3 webapp.py
+```
+
+* Go to the public Ip of your server
+![image](https://user-images.githubusercontent.com/60114072/229851405-d407cb4c-92bf-4020-adb4-83631b2a1604.png)
+![image](https://user-images.githubusercontent.com/60114072/229849159-df04b115-3db9-4322-ab74-043070145404.png)
+![image](https://user-images.githubusercontent.com/60114072/229851347-39e5c720-b6be-4c91-b11f-916c6f03e67a.png)
+![image](https://user-images.githubusercontent.com/60114072/229852175-bb10e460-be3b-4926-a73d-29a46684e45b.png)
+
+
+## Reflection
+* I thought the integration of flask on ubuntu was interesting. It was cool how easy the set up for federated identity with OAuth was, it took only a few minutes. I faced minimal problems throughout the lab and most of my issues were just typos. 
