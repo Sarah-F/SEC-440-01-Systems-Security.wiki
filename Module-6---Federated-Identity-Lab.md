@@ -142,3 +142,18 @@ python3 webapp.py
 
 * Deliverable 5.  Find the successful GET to the github profile and display a preview that shows your github name
 ![image](https://user-images.githubusercontent.com/60114072/228310566-6a878c87-5188-4354-9f56-4a207796a319.png)
+
+* Deliverable 6.  Upload your application to git, make sure your credentials are not uploaded.  Provide a screenshot that shows your src directory and a listing of your .gitignore file similar to the one below 
+  * To do this enter the following commands in an xubuntu-lan terminal
+```
+touch .gitignore
+sudo nano .gitignore
+```
+
+
+
+
+
+
+    * To create requirements.txt
+![image](https://user-images.githubusercontent.com/60114072/229824479-1a9fec90-6eb3-49d5-9d38-9a7ac783959e.png)
