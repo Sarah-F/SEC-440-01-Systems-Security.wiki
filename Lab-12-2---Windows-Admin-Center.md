@@ -171,3 +171,85 @@ sconfig
 * Click on wks1.sarah.local, you should get the error in the image below
 ![image](https://user-images.githubusercontent.com/60114072/232824938-cfecec7d-6187-48cf-a00a-bf8a3f198e05.png)
 
+### To fix the error do the following,
+* In AD01, do some group policy management 
+* https://server-essentials.com/support/windows-admin-center-connection-error-winrm-cannot-complete-the-operation#
+* Launch the ad01 vm, click tools, select group policy management.
+![image](https://user-images.githubusercontent.com/60114072/232828173-8ce39cdc-166d-46c4-976d-44687c88fb40.png)
+
+* Right click the domain and choose 'Create a GPO...', name it Windows Admin Center GPO
+![image](https://user-images.githubusercontent.com/60114072/232828427-599b2416-5a5e-42dd-9cd3-0ff42f4e905f.png)
+![image](https://user-images.githubusercontent.com/60114072/232828714-c7536765-deea-4ec2-99f1-6fdfa4e58004.png)
+
+#### Add a WMI Filer: https://server-essentials.com/support/wmi-filter-for-a-group-policy-that-queries-for-a-specific-version-of-windows-with-producttype
+* Right click 'WMI Filters' and create a filter called Windows PCs
+![image](https://user-images.githubusercontent.com/60114072/232830650-19fcc06e-6570-421e-a49c-595844db0a0f.png)
+
+* Add a name and description, and click add
+![image](https://user-images.githubusercontent.com/60114072/232831223-27d8cd80-a068-403d-89ab-9dfba4520978.png)
+
+* Add the query to the window and click OK. ```select * from Win32_OperatingSystem where ProductType="1"```
+![image](https://user-images.githubusercontent.com/60114072/232832266-be394de9-ef1a-4c5f-a301-213d570148c0.png)
+
+* Click save
+![image](https://user-images.githubusercontent.com/60114072/232832621-52133b73-b20e-4ce4-8a5f-fe4590e2631b.png)
+![image](https://user-images.githubusercontent.com/60114072/232832772-308dc8ad-7397-4c5f-95fa-c38d7ea9a69c.png)
+
+* Go to the Windows Admin Center GPO created earlier
+![image](https://user-images.githubusercontent.com/60114072/232833651-0bccdc52-f481-4928-a327-b75873b9487b.png)
+
+* Add 'Domain Users' and 'Domain Computers' to Security Filtering and set WMI Filtering to the ‘Windows PCs’ WMI Filter.
+![image](https://user-images.githubusercontent.com/60114072/232832987-0477c5b8-9735-4824-841d-0c67d09843b8.png)
+![image](https://user-images.githubusercontent.com/60114072/232832960-2a53bc66-45cf-49fa-b352-7eeae10882fb.png)
+![image](https://user-images.githubusercontent.com/60114072/232833025-63b13512-cc60-4aa2-8952-d436fa1313c5.png)
+
+* Remove Authenticated Users from the Windows Admin Center GPO, click ok, click ok again on the warning message
+![image](https://user-images.githubusercontent.com/60114072/232834005-01af705d-2bb3-471f-9009-f1945597dfd3.png)
+
+* Select the 'Delegation' tab, Select Add, Add Authenticated Users
+![image](https://user-images.githubusercontent.com/60114072/232834599-d97c8abd-cd30-428e-af62-b7b0c2f16704.png)
+
+* Give Authenticated Users read permissions, click ok
+![image](https://user-images.githubusercontent.com/60114072/232834736-d6bc9882-4e9f-4070-bf96-88cb61260422.png)
+
+* Right Click 'Windows Admin Center GPO', click edit
+![image](https://user-images.githubusercontent.com/60114072/232835070-b11dc346-ad67-4e1c-8a7a-b086e73af136.png)
+
+* Expand preferences, expand control pannel settings, select services hive, right click services, select new, select service
+![image](https://user-images.githubusercontent.com/60114072/232835600-e5569b37-c9c4-4ea8-a271-9962714cece1.png)
+
+* Edit the settings to look like the image below, click apply, click ok
+![image](https://user-images.githubusercontent.com/60114072/232835968-d9f99ffd-fb01-4e4d-a7b5-4935a3aa8a6c.png)
+![image](https://user-images.githubusercontent.com/60114072/232836086-1655443f-079a-4997-b37a-c55cdfafacf4.png)
+
+* Now we need to Enable the predefined Windows Firewall rule for WinRM traffic. In the same Group Policy select Computer Configuration > Polices > Windows Settings > Security Settings > Windows Firewall with Advanced Security > Inbound Rules
+![image](https://user-images.githubusercontent.com/60114072/232836722-27932495-4474-4c81-8e9a-baa55c1f3afb.png)
+
+* Right click, select new rule
+  * New Inbound Rile Wizard
+    * Rule Type: Predefined: Windows Remote Management, select next
+![image](https://user-images.githubusercontent.com/60114072/232837102-43ea1b35-647c-40cb-93e0-5a25262d7e66.png)
+
+    * Predefined Rules: Only select second option, click next
+![image](https://user-images.githubusercontent.com/60114072/232837284-5702d381-bd2e-4375-8d9a-d411b12f0fb5.png)
+
+    * Action: Allow the connection, click finish
+![image](https://user-images.githubusercontent.com/60114072/232837448-b3d3e078-56bf-4f56-a155-837ddf76d1db.png)
+![image](https://user-images.githubusercontent.com/60114072/232837513-a7620359-e8ac-41d7-b8f5-a8b15bff8347.png)
+
+* Exit the Group Policy Management Editor, and go back to Group Policy Management, Select the settings tab, here you can double check to make sure your settings were changed
+![image](https://user-images.githubusercontent.com/60114072/232837891-84db3846-5bbe-4ac7-b48f-a7b2fbeffda6.png)
+![image](https://user-images.githubusercontent.com/60114072/232838806-0369ffae-2e18-49d3-aa9d-f013e4aa6550.png)
+
+* Open wks1, run a powershell as admin, run the following commands
+```
+gpupdate
+Get-Service winrm
+Get-NetFirewallRule -DisplayGroup 'Windows Remote Management' -PolicyStore ActiveStore -PolicyStoreSourceType GroupPolicy | Select DisplayName, Enabled
+```
+![image](https://user-images.githubusercontent.com/60114072/232839887-e67952f0-0151-445d-a02d-f0e32741cc57.png)
+
+* Go back to fs01, retry connecting to wks1, log into the box with your sarah-adm@sarah.local domain credentials
+
+* Deliverable 4
+![image](https://user-images.githubusercontent.com/60114072/232842110-6136ba3b-c08b-4847-9118-895fb07b8e85.png)
