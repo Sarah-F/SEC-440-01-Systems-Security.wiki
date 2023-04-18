@@ -112,3 +112,62 @@ sconfig
 ![image](https://user-images.githubusercontent.com/60114072/231223321-e61bd6e3-862c-4e4b-9bc1-d35e4d8899b5.png)
 
 * DHCP is a nice touch but not required
+
+## LAB - Windows Admin Center
+* 💡Ok, we've seen this message enough in the last two years.  Let's see what the Windows Admin Center is all about.  Figure out how to install this on fs01
+![image](https://user-images.githubusercontent.com/60114072/232805801-ca65df78-49cc-464f-835d-b6c445223c60.png)
+
+* Open server manager on fs01, and click 'Get more info at aka.ms/WindowsAdminCenter
+* From here, click Download Windows Admin Center link
+![image](https://user-images.githubusercontent.com/60114072/232806858-506297ba-0259-46bb-b602-06dfbbd7f9ef.png)
+* From here click download now
+![image](https://user-images.githubusercontent.com/60114072/232807321-9d3b2d09-d6e8-47ca-8ea4-6910dc71bc90.png)
+* Download Windows Admmin Center, go through the Wizard, select defaults
+![image](https://user-images.githubusercontent.com/60114072/232808234-f5671511-2913-43f3-ad90-81e6326dcb2d.png)
+* Open fs01.sarah.local in chrome
+![image](https://user-images.githubusercontent.com/60114072/232810720-5b13a019-4bef-4972-8f4b-03733b28c447.png)
+
+* Add ad01 and wks1 to Windows Admin Centre
+  * https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/manage-servers
+  * To add ad01
+    * Click Add, Select Add Server
+![image](https://user-images.githubusercontent.com/60114072/232813297-3531faeb-e4f7-4bab-9368-1c3ce314960e.png)
+    * Click Search Active directory and type ad01 into the search bar and select your ad box, click add
+![image](https://user-images.githubusercontent.com/60114072/232813763-e0fcb9a0-fa70-4930-b717-164cccf2052a.png)
+![image](https://user-images.githubusercontent.com/60114072/232813902-9845be29-2a1b-4252-9f28-ad237a3e4841.png)
+
+  * To add wks1
+    * Click Add, Select Add Windows PC
+![image](https://user-images.githubusercontent.com/60114072/232814020-31ad5ed5-6477-4eb0-82d2-6f66af15c116.png)
+    * Click Search Active directory and type wks1 into the search bar and select your wks box, click add
+![image](https://user-images.githubusercontent.com/60114072/232814147-da341fd3-542a-4666-80f8-87bc649811ef.png)
+
+## Deliverable 1.  Screenshot similar to the one below, showing three of your windows systems.
+![image](https://user-images.githubusercontent.com/60114072/232814550-2ca7aa5d-8c86-4efc-9c3f-3d1a90755e13.png)
+
+## Deliverable 2. Figure out how to add functionality to WAC that will allow us to manage AD and DNS  Provide screenshots similar to the two below
+* Go to settings, click extensions
+![image](https://user-images.githubusercontent.com/60114072/232816407-b2d252ec-7be3-4d76-b2ae-d0e6d473bd38.png)
+* Select Active Directory the Select Install, Select DNS and select Install (between 'Available Extensions' and 'Name')
+![image](https://user-images.githubusercontent.com/60114072/232816828-e7200202-3aca-4d45-83d4-afeb7a3b19bd.png)
+
+* Active Directory
+  * Click on ad01, select manage as, log in with your credentials, click on ad01 again and you will be led to the following page
+![image](https://user-images.githubusercontent.com/60114072/232819032-2db42503-06fd-4fed-8839-d217839f2889.png)
+
+* DELIVERABLE 2: 
+* Under tools, Select Active Directory, select browse, click computers
+![image](https://user-images.githubusercontent.com/60114072/232819538-5ecefa9f-03d0-4385-8f65-2013e002321e.png)
+
+* Under Tools, Select DNS, you will be in forward lookup zones, click on sarah.local and a records tab will pop up
+![image](https://user-images.githubusercontent.com/60114072/232823810-c3db7ca3-30a7-4be6-9f62-c74f1ff068c9.png)
+
+## Deliverable 3.  Figure out how to invoke a remote powershell session with AD01 (MGMT01 in screenshot)
+* Under tools, select powershell to invoke a remote session
+![image](https://user-images.githubusercontent.com/60114072/232824436-e7caf2e1-68cb-4218-85d7-289c80b5249d.png)
+
+## Deliverable 4:  Figure out how to deal with this error for wks1 and demonstrate your success by using the Remote Desktop Feature within WAC
+* Click on Windows Admin Center in the top lefthand corner
+* Click on wks1.sarah.local, you should get the error in the image below
+![image](https://user-images.githubusercontent.com/60114072/232824938-cfecec7d-6187-48cf-a00a-bf8a3f198e05.png)
+
