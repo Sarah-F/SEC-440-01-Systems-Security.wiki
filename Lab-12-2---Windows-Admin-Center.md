@@ -250,6 +250,15 @@ Get-NetFirewallRule -DisplayGroup 'Windows Remote Management' -PolicyStore Activ
 ![image](https://user-images.githubusercontent.com/60114072/232839887-e67952f0-0151-445d-a02d-f0e32741cc57.png)
 
 * Go back to fs01, retry connecting to wks1, log into the box with your sarah-adm@sarah.local domain credentials
-
-* Deliverable 4
 ![image](https://user-images.githubusercontent.com/60114072/232842110-6136ba3b-c08b-4847-9118-895fb07b8e85.png)
+
+* Open wk1, select remote desktop tool and attempt to remote to wk1, you will get a message  saying remote connections arent allowed, to fix this click 'go to settings'
+![image](https://user-images.githubusercontent.com/60114072/232843927-1304dad5-580d-4357-9744-3e21bfc27004.png)
+
+* Click 'Allow remote connections to this computer', click save
+![image](https://user-images.githubusercontent.com/60114072/232844174-011b04c3-cc7d-4c24-8452-3a6c500cdad7.png)
+
+* Go back to the remote desktop tool and retry remoting
+
+* DELIVERABLE 4: 
+![image](https://user-images.githubusercontent.com/60114072/232844551-3ff0b972-fe8f-4609-a15c-cdd50a73ef6f.png)
