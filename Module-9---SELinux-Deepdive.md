@@ -142,6 +142,7 @@ http://10.0.5.100/~argus/
 * By default, it will want users to create a “public_html” folder in their home directory - and apache will look for an index.html file there.
 * For example, if Apache userdir is set up, the url above will translate to the following file location: /home/argus/public_html/index.html
 
+* In web01
 * To enable user directories for Apache, you will need to follow these steps:
   * Install the necessary packages:
 ```
@@ -152,8 +153,10 @@ sudo yum install httpd mod_userdir
 cd /etc/httpd/conf.d
 nano userdir.conf
 ~ Comment out the following line: UserDir disabled
+~ Add the following line underneath the line you just commented out: UserDir enabled
 ~ Uncomment the following line: UserDir public_html
 ```
+![image](https://user-images.githubusercontent.com/60114072/235715349-1331e74c-3d2c-4f30-b179-be8ecf4c417e.png)
 
   * Create a public_html folder, then create an index page.
 ```
@@ -167,6 +170,8 @@ nano index.html
   * Modify SELinux Boolean parameters to allow user directories for Apache. Run the following command to allow Apache to read user directories:
 ```
 sudo setsebool -P httpd_read_user_content 1
+sudo setsebool -P httpd_enable_homedirs on
+
 ```
   * Change the SELinux context of the user's home directory to allow Apache to access it. 
 ```
@@ -182,8 +187,100 @@ chmod 755 /home/switcheduser/public_html
 chmod 755 /home/guestuser/public_html
 chmod 755 /home/restrictedduser/public_html
 ```
+
   * Restart the Apache service to apply the changes:
 ```
 sudo systemctl restart httpd
 ```
-  * After completing these steps, users can access their public_html directory via the URL http://10.0.5.100/~argus/ and Apache will look for an index.html file in the public_html directory.
+* In xubuntu-lan
+  * After completing these steps, users can access their public_html directory via the URL http://10.0.5.100/~username/ and Apache will look for an index.html file in the public_html directory.
+
+## Deliverable 8.  Provide a screenshot similar to the one below that shows an index page served from the the home directory of regularuser.  Make sure to capture the directory and file permissions as well as current SELinux Enforcement, these changes should survive a reboot.
+* Screenshot of index page + ssh into the regularuser and execute the command below
+* In xubuntu-lan
+```
+ssh regularuser@10.0.5.100
+ls -lRZ
+```
+![image](https://user-images.githubusercontent.com/60114072/235721620-5c39bab9-e77e-4cda-ae0d-f06687dc5c91.png)
+
+
+## SELinux and SSH Ports
+* In web01
+* semanage can be used to list and modify SELinux settings. Adjust SELinux to change the allowed ssh port from 22 to 2222. 
+```
+sudo semanage port -a -t ssh_port_t -p tcp 2222
+sudo systemctl restart sshd
+semanage port -l | grep ssh
+firewall-cmd --permanent --zone=public --add-port=2222/tcp
+firewall-cmd --reload
+cd /etc/ssh
+nano sshd_config
+~ find the line: #Port 22
+~ Below that line add: Port 2222
+~ save and exit
+sudo systemctl reload sshd
+```
+![image](https://user-images.githubusercontent.com/60114072/235733870-480114b0-e59b-4f34-bbe3-06169b24c373.png)
+
+Deliverable 9.  Provide screenshots showing an SSH connection from Xubuntu-LAN to rocky over port 2222.
+* In xubuntu-lan
+```
+ssh regularuser@10.0.5.100 -p 2222
+```
+![image](https://user-images.githubusercontent.com/60114072/235736984-8f917760-895e-4d45-b8ac-2f66fe674014.png)
+
+## Preventing su
+![image](https://user-images.githubusercontent.com/60114072/235740860-3ae73c62-87a1-467c-8de8-bf1d259bcfb8.png)
+![image](https://user-images.githubusercontent.com/60114072/235740900-3be98a83-636d-488c-bda4-7e0cbf1f06f2.png)
+Note the semanage login command used to switch regular user from the unconfined user to the user_u selinux user.  Do this and then restart your ssh session as regularuser.  Attempt to switch to switcheduser.  
+
+* On web01
+```
+semanage login -a -s user_u regularuser
+```
+* On xubuntu-lan
+```
+ssh regularuser@10.0.5.100 -p 2222
+id -Z
+su - switcheduser
+```
+![image](https://user-images.githubusercontent.com/60114072/235740728-2f613c70-ca31-470d-8fd2-1872edd3bd17.png)
+
+## Deliverable 10:  Screenshot showing the selinux error in audit.log.  See if you can find at least two denied messages such as these (note 1003 shows the link between the event and regular user:
+* On web01
+```
+cat /var/log/audit/audit.log | grep switcheduser | grep failed
+```
+![image](https://user-images.githubusercontent.com/60114072/235741837-e6692ea1-603c-4dc1-877d-19a711498c73.png)
+
+## Guest User
+* Figure out how to associate the guestuser account with the guest_u SELinux user.
+* Provide a screenshot that shows the id -Z command run within a guestuser login
+* On web01
+```
+semanage login -a -s guest_u guestuser
+```
+* On xubuntu-lan
+```
+ssh guestuser@10.0.5.100 -p 2222
+id -Z
+```
+![image](https://user-images.githubusercontent.com/60114072/235743418-beb5afa4-a0fe-408b-a107-c960d99b9d9e.png)
+
+* SELinux bools (Boolean, true/false settings) can be used to adjust SELinux settings.   The following booleans are associated with the guest_u SELinux user:
+```
+getsebool -a | grep guest
+```
+![image](https://user-images.githubusercontent.com/60114072/235743641-37e45666-98b2-448c-924a-77281eb3e987.png)
+
+* As guestuser, create a bash script that outputs a friendly message:
+* In xubuntu-lan, in ssh session to guest user
+```
+nano friendly.sh
+~ Type the following in the terminal: "Hi, this is a friendly message from your guest!"
+~ save and exit
+chmod +x friendly.sh
+./friendly.sh
+```
+```
