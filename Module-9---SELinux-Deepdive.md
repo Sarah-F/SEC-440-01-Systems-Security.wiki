@@ -283,4 +283,52 @@ nano friendly.sh
 chmod +x friendly.sh
 ./friendly.sh
 ```
+
+* Figure out how to set the guest_exec_content flag to "off" and do so permanently.  This flag controls whether user's associated with guest_u can run executables.
+* In web01
 ```
+sudo setsebool -P guest_exec_content false
+```
+* In xubuntu-lan, in ssh session to guest user
+```
+ls
+./friendly.sh
+ls -l
+```
+![image](https://user-images.githubusercontent.com/60114072/235747924-475f5df5-35a7-42c4-b809-44f863baba18.png)
+
+## Deliverable 11.  Find a log entry that shows that SELinux prevented the execution of the script.
+* In web01
+```
+cat /var/log/audit/audit.log | grep friendly.sh
+journalctl | grep friendly.sh
+```
+![image](https://user-images.githubusercontent.com/60114072/235748305-933961fc-26d7-42c9-b73d-a29d0f6cc53f.png)
+![image](https://user-images.githubusercontent.com/60114072/235748555-73c840dc-02b7-48b3-8fff-8e20d11c83e8.png)
+
+## Preventing sudo for a member of the wheel (sudoers) DAC group
+*As root stop httpd
+*add restricteduser to the wheel group
+![image](https://user-images.githubusercontent.com/60114072/235749617-00744d05-66c5-4088-9b75-719921045a4a.png)
+
+*Use sudo to restart httpd as restricteduser
+```
+systemctl stop httpd
+systemctl status httpd
+usermod -aG wheel restrictedduser 
+~ exit, log in as restrictedduser
+systemctl restart httpd
+systemctl status httpd
+```
+![image](https://user-images.githubusercontent.com/60114072/235749470-67f46b9a-38e3-446b-bad3-7c9df11e43bd.png)
+
+* Associate restricteduser to the user_u SELinux user.  Logout as the restricted user, login again and reattempt the restart of httpd.  This should fail.
+* On web01 (logged in as root)
+```
+semanage login -a -s user_u restrictedduser
+~ exit, log in as restrictedduser
+id -Z
+id
+sudo systemctl restart httpd
+```
+![image](https://user-images.githubusercontent.com/60114072/235750667-343e2ae0-88fc-44d5-ad7f-167a0e70f4e2.png)
